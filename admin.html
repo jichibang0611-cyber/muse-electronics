@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>缪斯电子 · 询价后台</title>
+<style>
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#f5f5f7;color:#1d1d1f}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+  h1{font-size:24px;margin:0 0 4px} .sub{color:#6e6e73;font-size:14px;margin-bottom:20px}
+  .card{background:#fff;border:1px solid #e3e3e6;border-radius:14px;padding:18px;margin-bottom:14px}
+  input,select,button{font:inherit} input{padding:10px 12px;border:1px solid #d2d2d7;border-radius:10px;width:100%;box-sizing:border-box;margin-bottom:10px}
+  button{background:#0066cc;color:#fff;border:0;border-radius:980px;padding:10px 22px;cursor:pointer}
+  button.ghost{background:#fff;color:#0066cc;border:1px solid #0066cc}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .inq-head{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+  .inq-head b{font-size:16px} .time{color:#6e6e73;font-size:13px}
+  .tag{font-size:12px;padding:2px 10px;border-radius:980px;background:#e8f2fd;color:#0066cc}
+  .tag.new{background:#fff3e0;color:#b25e00}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+  td,th{border-top:1px solid #eee;padding:7px 8px;text-align:left}
+  .note{color:#424245;font-size:14px;margin-top:8px;white-space:pre-wrap}
+  .err{color:#c00;font-size:14px} .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>缪斯电子 · 询价后台</h1>
+  <div class="sub">客户在网站提交的询价都在这里。登录账号在 Supabase 控制台 Authentication 里创建。</div>
+
+  <div class="card" id="loginCard">
+    <input id="email" type="email" placeholder="后台邮箱" autocomplete="username">
+    <input id="password" type="password" placeholder="密码" autocomplete="current-password">
+    <div class="row"><button id="loginBtn" type="button">登录</button><span class="err" id="loginErr"></span></div>
+  </div>
+
+  <div id="main" class="hidden">
+    <div class="row" style="margin-bottom:14px">
+      <select id="statusFilter">
+        <option value="">全部状态</option><option value="new">新询价</option>
+        <option value="quoted">已报价</option><option value="won">已成交</option>
+        <option value="lost">未成交</option><option value="spam">垃圾</option>
+      </select>
+      <button id="refreshBtn" type="button">刷新</button>
+      <button id="logoutBtn" type="button" class="ghost">退出登录</button>
+      <span id="count"></span>
+    </div>
+    <div id="list"></div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  var cfg = window.MUSE_BACKEND || {};
+  var base = (cfg.supabaseUrl||"").replace(/\/$/,""), anon = cfg.supabaseAnonKey||"";
+  var token = sessionStorage.getItem("muse_admin_token") || "";
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+  function authHeaders(){ return { apikey: anon, Authorization: "Bearer " + (token||anon), "Content-Type":"application/json" }; }
+
+  async function login(){
+    $("loginErr").textContent = "";
+    if(!base || !anon){ $("loginErr").textContent = "还没填 config.js 里的 Supabase 地址和 anon key。"; return; }
+    var res = await fetch(base + "/auth/v1/token?grant_type=password", {
+      method:"POST", headers:{ apikey: anon, "Content-Type":"application/json" },
+      body: JSON.stringify({ email: $("email").value.trim(), password: $("password").value })
+    });
+    var data = await res.json().catch(function(){return {};});
+    if(!res.ok || !data.access_token){ $("loginErr").textContent = "登录失败，检查邮箱密码。"; return; }
+    token = data.access_token;
+    sessionStorage.setItem("muse_admin_token", token);
+    showMain(); load();
+  }
+  function showMain(){ $("loginCard").classList.add("hidden"); $("main").classList.remove("hidden"); }
+
+  async function load(){
+    var st = $("statusFilter").value;
+    var url = base + "/rest/v1/inquiries?select=*,inquiry_items(*)&order=created_at.desc&limit=200"
+      + (st ? "&status=eq." + st : "");
+    var res = await fetch(url, { headers: authHeaders() });
+    if(res.status === 401){ token=""; sessionStorage.removeItem("muse_admin_token"); location.reload(); return; }
+    var rows = await res.json().catch(function(){return [];});
+    $("count").textContent = "共 " + rows.length + " 条";
+    var statusName = {new:"新询价",quoted:"已报价",won:"已成交",lost:"未成交",spam:"垃圾"};
+    $("list").innerHTML = rows.map(function(r){
+      var items = (r.inquiry_items||[]).map(function(it){
+        return "<tr><td>"+esc(it.pn)+"</td><td>"+esc(it.brand)+"</td><td>"+esc(it.cat)+"</td><td>× "+esc(it.qty)+" "+esc(it.unit)+"</td></tr>";
+      }).join("");
+      var opts = Object.keys(statusName).map(function(k){
+        return '<option value="'+k+'"'+(r.status===k?" selected":"")+">"+statusName[k]+"</option>";
+      }).join("");
+      return '<div class="card"><div class="inq-head"><b>'+esc(r.company||"—")+" / "+esc(r.name)+"</b>"
+        + '<span class="tag'+(r.status==="new"?" new":"")+'">'+statusName[r.status]+"</span>"
+        + '<span class="time">'+esc(new Date(r.created_at).toLocaleString("zh-CN"))+"</span></div>"
+        + '<div class="note">联系方式：'+esc(r.contact)+(r.note?"\n备注："+esc(r.note):"")+"</div>"
+        + (items ? "<table><tr><th>料号</th><th>品牌</th><th>类别</th><th>数量</th></tr>"+items+"</table>" : "")
+        + '<div class="row" style="margin-top:12px"><label>状态 <select data-status="'+r.id+'">'+opts+"</select></label></div></div>";
+    }).join("") || '<div class="card">暂无询价。</div>';
+    document.querySelectorAll("[data-status]").forEach(function(sel){
+      sel.addEventListener("change", async function(){
+        await fetch(base + "/rest/v1/inquiries?id=eq." + sel.getAttribute("data-status"), {
+          method:"PATCH", headers: Object.assign(authHeaders(), { Prefer:"return=minimal" }),
+          body: JSON.stringify({ status: sel.value })
+        });
+        load();
+      });
+    });
+  }
+  $("loginBtn").addEventListener("click", login);
+  $("refreshBtn").addEventListener("click", load);
+  $("statusFilter").addEventListener("change", load);
+  $("logoutBtn").addEventListener("click", function(){
+    token=""; sessionStorage.removeItem("muse_admin_token"); location.reload();
+  });
+  if(token){ showMain(); load(); }
+})();
+</script>
+</body>
+</html>

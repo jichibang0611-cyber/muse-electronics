@@ -1121,6 +1121,7 @@ function validateInquiry(){
 document.getElementById("inquiryForm").addEventListener("submit",function(e){
   e.preventDefault();
   if(!validateInquiry()) return;
+  if(window.MuseBackend&&MuseBackend.enabled()){MuseBackend.submitInquiry({name:document.getElementById("fName").value.trim(),company:document.getElementById("fCompany").value.trim(),contact:document.getElementById("fContact").value.trim(),note:document.getElementById("fNote").value.trim(),items:basketList()}).then(function(r){if(r.ok)toast("询价已提交，工作时间内2小时回复报价");});}
   var text = inquiryText();
   function done(){ toast("询价单已复制，粘贴到微信或邮件发给我们即可"); }
   if(navigator.clipboard && navigator.clipboard.writeText){
@@ -1292,5 +1293,7 @@ renderBasket();
   }
 })();
 </script>
+<script src="config.js"></script><script src="backend.js"></script>
+<script>if(window.MuseBackend&&MuseBackend.enabled()){MuseBackend.loadProducts().then(function(r){if(r&&r.length){PRODUCTS=r;render();}});}</script>
 </body>
 </html>

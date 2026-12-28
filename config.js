@@ -1,0 +1,1 @@
+window.MUSE_BACKEND={supabaseUrl:"https://xzgdgokczqtyuklpqqdm.supabase.co",supabaseAnonKey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh6Z2Rnb2tjenF0eXVrbHBxcWRtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0MzkzMjcsImV4cCI6MjExNDAxNTMyN30.bPolQLHLeyy5rRfFxReCIsjbS9hJ_jkA1_8elYWykgs"};
