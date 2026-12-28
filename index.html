@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231d1d1f'/%3E%3Ctext x='32' y='43' font-size='30' font-family='sans-serif' font-weight='600' fill='white' text-anchor='middle'%3E元%3C/text%3E%3C/svg%3E">
+<title>元狩国际贸易（东莞）｜村田 · 松下 · 尼吉康 · 伊顿 · PSA信昌 · 君耀 · 艾为电子 awinic · 瑞萨 GreenPAK 代理</title>
+<meta name="description" content="元狩国际贸易（东莞）有限公司，玄德工业集团旗下电子元器件代理商。被动件代理村田 Murata、松下 Panasonic、尼吉康 Nichicon、PSA信昌、伊顿 EATON；主动件代理艾为电子 awinic（数模混合信号、电源管理、信号链 IC）、瑞萨 Renesas GreenPAK 可配置混合信号 IC、君耀 brightking 与伊顿电路保护。东莞仓储售后，支持料号查询、BOM 整单询价与选型替代。">
+<meta name="keywords" content="东莞元狩国际贸易,玄德工业,村田代理,松下代理,尼吉康,伊顿,PSA信昌,君耀,艾为电子,awinic,瑞萨,Renesas,GreenPAK,SLG46826,MLCC,固态电容,磁珠,TVS,音频功放,电源管理,BOM询价">
+<meta property="og:title" content="元狩国际贸易（东莞）｜被动件与主动件代理">
+<meta property="og:description" content="村田 · 松下 · 尼吉康 · 伊顿 · PSA信昌 · 君耀 · 艾为电子 · 瑞萨 GreenPAK——东莞仓储售后，BOM 整单询价">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"元狩国际贸易（东莞）有限公司","description":"玄德工业集团旗下电子元器件代理商：被动件代理村田Murata、松下Panasonic、尼吉康Nichicon、PSA信昌、伊顿EATON；主动件代理艾为电子awinic、瑞萨Renesas GreenPAK、君耀brightking与伊顿EATON电路保护。","email":"sales@yuanshou.example","address":{"@type":"PostalAddress","addressLocality":"东莞","addressRegion":"广东","addressCountry":"CN"},"brand":["Murata 村田","Panasonic 松下","Nichicon 尼吉康","EATON 伊顿","PSA 信昌","brightking 君耀","awinic 艾为电子","Renesas GreenPAK 瑞萨"]}
+</script>
+<style>
+:root{
+  --ink:#1d1d1f; --mut:#6e6e73; --dim:#86868b;
+  --bg:#ffffff; --soft:#f5f5f7; --line:#d2d2d7; --hair:#e8e8ed;
+  --accent:#0066cc; --accent-h:#004499; --green:#067647; --amber:#b54708;
+  --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue","Microsoft YaHei","Noto Sans SC",sans-serif;font-size:16px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+.mono{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+section{padding:88px 0}
+h2{font-size:clamp(30px,4.4vw,44px);font-weight:600;letter-spacing:-.015em;line-height:1.16}
+.lede{font-size:clamp(17px,2vw,20px);color:var(--mut);line-height:1.5;max-width:760px;margin-top:14px}
+.sec-head{margin-bottom:44px}
+.sec-head.center{text-align:center}
+.sec-head.center .lede{margin-left:auto;margin-right:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 22px;border-radius:980px;font-size:15px;font-weight:500;border:1px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-h);text-decoration:none}
+.btn-outline{border-color:var(--line);color:var(--ink);background:#fff}
+.btn-outline:hover{border-color:var(--ink);text-decoration:none}
+.link-arrow{font-size:16px}
+.link-arrow::after{content:" ›"}
+
+/* nav — Apple 式细导航 */
+nav{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(251,251,253,.85);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--hair)}
+.nav-in{max-width:var(--max);margin:0 auto;padding:0 22px;height:52px;display:flex;align-items:center;gap:26px}
+.logo{color:var(--ink);font-weight:600;font-size:16px;letter-spacing:-.01em;white-space:nowrap;display:flex;align-items:baseline;gap:8px}
+.logo:hover{text-decoration:none}
+.logo small{font-weight:400;font-size:12px;color:var(--mut)}
+.nav-links{display:flex;gap:24px;margin-left:auto}
+.nav-links a{color:rgba(29,29,31,.85);font-size:13.5px;padding:8px 0}
+.nav-links a:hover{color:var(--ink);text-decoration:none}
+.basket-btn{flex:none;position:relative;background:var(--ink);color:#fff;border-radius:980px;min-height:34px;padding:6px 16px;font-size:13.5px;font-weight:500}
+.basket-btn:hover{background:#000}
+.basket-btn .n[hidden]{display:none}
+.basket-btn .n{position:absolute;top:-7px;right:-7px;background:var(--accent);color:#fff;font-size:11px;font-weight:600;min-width:19px;height:19px;border-radius:980px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.burger{display:none;width:40px;height:40px;font-size:18px;color:var(--ink)}
+
+/* hero — 苹果式居中大标题 + 谷歌式搜索 */
+.hero{padding:128px 0 0;text-align:center}
+.hero .kicker{font-size:15px;color:var(--mut);font-weight:500}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:600;letter-spacing:-.02em;line-height:1.12;margin:14px auto 18px;max-width:860px}
+.hero .sub{font-size:clamp(17px,2.2vw,21px);color:var(--mut);line-height:1.5;max-width:780px;margin:0 auto}
+.hero .sub b{color:var(--ink);font-weight:600}
+.hero-links{margin-top:22px;display:flex;gap:28px;justify-content:center;flex-wrap:wrap}
+.searchbar{margin:44px auto 0;max-width:680px;display:flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:980px;padding:5px 5px 5px 20px;transition:box-shadow .18s,border-color .18s}
+.searchbar:hover,.searchbar:focus-within{box-shadow:0 2px 10px rgba(0,0,0,.10);border-color:transparent}
+.searchbar svg{flex:none;width:19px;height:19px;stroke:var(--dim);fill:none;stroke-width:2;stroke-linecap:round}
+.searchbar input{flex:1;min-width:0;border:0;outline:0;padding:10px 8px;font-size:16px;background:transparent}
+.searchbar input::placeholder{color:var(--dim)}
+.searchbar button{flex:none;background:var(--accent);color:#fff;font-weight:500;border-radius:980px;padding:0 26px;min-height:42px;font-size:15px}
+.searchbar button:hover{background:var(--accent-h)}
+.search-hints{margin-top:16px;font-size:13.5px;color:var(--dim);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center}
+.search-hints button{color:var(--accent);font-size:13.5px;padding:4px 0}
+.search-hints button:hover{text-decoration:underline}
+.hero-facts{margin:72px auto 0;max-width:960px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--hair);text-align:left}
+.fact{padding:26px 22px 30px 0}
+.fact b{font-size:32px;font-weight:600;letter-spacing:-.02em;display:block;line-height:1.15}
+.fact span{font-size:13.5px;color:var(--mut);display:block;margin-top:5px;line-height:1.5}
+
+/* 双线 */
+.lines-sec{background:var(--soft)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tile{background:#fff;border-radius:18px;padding:40px 40px 34px}
+.tile .line-name{font-size:13px;font-weight:600;color:var(--mut)}
+.tile h3{font-size:30px;font-weight:600;letter-spacing:-.015em;margin:6px 0 10px}
+.tile>p{color:var(--mut);font-size:15.5px;line-height:1.6}
+.tile .brands{margin:20px 0 6px;font-size:15px;font-weight:600;line-height:1.7}
+.cat-list{margin-top:14px;border-top:1px solid var(--hair)}
+.cat-list button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:13px 2px;border-bottom:1px solid var(--hair);font-size:15px;color:var(--ink);text-align:left;min-height:48px}
+.cat-list button:hover{color:var(--accent)}
+.cat-list button span:last-child{color:var(--dim);font-size:17px}
+.tile .go{margin-top:24px}
+
+/* 新增品牌线特写 */
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.feature-tile{border:1px solid var(--hair);border-radius:18px;padding:40px;overflow:hidden}
+.feature-tile .brand-en{font-size:14px;font-weight:600;color:var(--mut)}
+.feature-tile h3{font-size:28px;font-weight:600;letter-spacing:-.015em;margin:6px 0 12px;line-height:1.25}
+.feature-tile p{color:var(--mut);font-size:15.5px;line-height:1.65}
+.spec-table{width:100%;border-collapse:collapse;margin-top:24px;font-size:14px}
+.spec-table th,.spec-table td{text-align:left;padding:11px 0;border-top:1px solid var(--hair);vertical-align:top}
+.spec-table th{font-weight:500;color:var(--mut);width:34%;padding-right:16px}
+.spec-table td{font-weight:500}
+.feature-tile .go{margin-top:26px;display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.diagram{margin-top:28px;background:var(--soft);border-radius:12px;padding:22px 18px}
+.diagram svg{width:100%;height:auto;display:block}
+.diagram figcaption{font-size:12.5px;color:var(--dim);margin-top:12px;text-align:center}
+
+/* 目录 — 亚马逊式密度 */
+.catalog-sec{padding-top:88px}
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{font-size:16px;font-weight:500;color:var(--mut);padding:12px 2px;margin-bottom:-1px;border-bottom:2px solid transparent;min-height:48px}
+.tab:hover{color:var(--ink)}
+.tab.on-all,.tab.on-passive,.tab.on-active{color:var(--ink);border-bottom-color:var(--ink)}
+.cat-filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 4px}
+.cat-filters button{border:1px solid var(--line);border-radius:980px;padding:7px 15px;font-size:13.5px;color:var(--ink);min-height:36px;background:#fff}
+.cat-filters button:hover{border-color:var(--ink)}
+.cat-filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.result-line{color:var(--mut);font-size:13.5px;margin:16px 0 6px}
+.result-line b{color:var(--ink)}
+.catalog-head,.prow{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(0,1.15fr) minmax(0,1.35fr) 150px 104px;gap:20px;align-items:center}
+.catalog-head{font-size:12.5px;color:var(--dim);padding:14px 4px 10px;border-bottom:1px solid var(--line)}
+.prow{padding:18px 4px;border-bottom:1px solid var(--hair)}
+.prow:hover{background:#fbfbfd}
+.prow .pn{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:15px;font-weight:600;word-break:break-all;line-height:1.4}
+.prow .desc{color:var(--mut);font-size:13.5px;line-height:1.55;margin-top:4px;max-width:520px}
+.prow .brand{font-size:14px;font-weight:500}
+.prow .cat{font-size:13px;color:var(--mut);margin-top:3px}
+.kind-tag{display:inline-block;font-size:11.5px;font-weight:600;color:var(--mut);border:1px solid var(--line);border-radius:4px;padding:1px 7px;margin-top:7px}
+.prow .specs{font-size:13px;color:var(--mut);line-height:1.7;font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.prow .price{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.prow .price small{display:block;font-size:11.5px;color:var(--dim);font-weight:400;margin-top:2px}
+.prow .stock{font-size:13px;margin-top:5px}
+.stock.in{color:var(--green)} .stock.low{color:var(--amber)} .stock.out{color:#b42318}
+.add-btn{width:100%;border:1px solid var(--line);border-radius:980px;padding:9px 10px;font-size:14px;font-weight:500;min-height:40px;background:#fff}
+.add-btn:hover{border-color:var(--accent);color:var(--accent)}
+.add-btn.added{background:var(--soft);color:var(--mut);border-color:var(--hair)}
+.empty{text-align:center;padding:64px 20px;color:var(--mut)}
+.empty b{color:var(--ink);font-size:19px;font-weight:600;display:block;margin-bottom:8px}
+.catalog-note{margin-top:20px;color:var(--dim);font-size:12.5px;line-height:1.7}
+
+/* 品牌表 */
+.brand-group{margin-bottom:48px}
+.brand-group h3{font-size:20px;font-weight:600;margin-bottom:6px}
+.brand-group .group-sub{color:var(--mut);font-size:14.5px;margin-bottom:14px}
+.brand-table{width:100%;border-collapse:collapse}
+.brand-table td{padding:18px 0;border-top:1px solid var(--hair);vertical-align:top;font-size:15px}
+.brand-table tr:last-child td{border-bottom:1px solid var(--hair)}
+.brand-table .bname{font-weight:600;width:27%;padding-right:24px;font-size:16px}
+.brand-table .bname small{display:block;font-weight:400;color:var(--dim);font-size:12.5px;margin-top:3px}
+.brand-table .bprod{color:var(--mut);line-height:1.65}
+.brand-table .bact{width:110px;text-align:right}
+.brand-table .bact button{color:var(--accent);font-size:14.5px;padding:6px 0}
+.brand-table .bact button:hover{text-decoration:underline}
+.new-tag{display:inline-block;font-size:11px;font-weight:600;color:#fff;background:var(--accent);border-radius:4px;padding:1px 7px;vertical-align:2px;margin-left:8px}
+
+/* 工程支持 / 应用 / 流程 */
+.support-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+.feat{display:grid;grid-template-columns:44px 1fr;gap:6px;padding:26px 0;border-top:1px solid var(--hair)}
+.feat .no{font-size:14px;color:var(--dim);font-weight:500;padding-top:3px}
+.feat h4{font-size:17px;font-weight:600;margin-bottom:5px}
+.feat p{color:var(--mut);font-size:14.5px;line-height:1.65}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 44px}
+.app{border-top:1px solid var(--line);padding-top:20px}
+.app h4{font-size:18px;font-weight:600;margin-bottom:7px}
+.app p{color:var(--mut);font-size:14.5px;line-height:1.65}
+.app .tags{margin-top:12px;font-size:13px;color:var(--dim)}
+.process{display:grid;grid-template-columns:repeat(5,1fr);gap:28px}
+.step{border-top:2px solid var(--ink);padding-top:18px}
+.step .t{font-size:12.5px;color:var(--dim);display:block;margin-bottom:7px}
+.step b{font-size:16px;font-weight:600;display:block;margin-bottom:6px}
+.step p{color:var(--mut);font-size:13.5px;line-height:1.65}
+
+/* BOM */
+.bom-sec{background:var(--soft)}
+.bom-box{background:#fff;border-radius:18px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.bom-box label{font-weight:600;font-size:15px;display:block;margin-bottom:12px}
+.bom-box textarea{width:100%;min-height:216px;border:1px solid var(--line);border-radius:12px;padding:16px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13.5px;line-height:1.8;resize:vertical;outline:0;background:#fff}
+.bom-box textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,102,204,.15)}
+.bom-actions{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap;align-items:center}
+.bom-out{font-size:14.5px;color:var(--mut)}
+.bom-out h5{color:var(--ink);font-size:16px;font-weight:600;margin-bottom:10px}
+.bom-score{display:flex;gap:40px;padding-bottom:20px;border-bottom:1px solid var(--hair);margin-bottom:8px}
+.bom-score b{font-size:34px;font-weight:600;letter-spacing:-.02em;color:var(--ink);display:block;line-height:1.15}
+.bom-score span{font-size:12.5px;color:var(--dim)}
+.bom-hit{display:flex;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--hair);font-size:13.5px}
+.bom-hit .mono{color:var(--ink);font-weight:600;word-break:break-all}
+.bom-hit .st{margin-left:auto;flex:none;font-size:12.5px}
+.bom-hit .st.ok{color:var(--green)} .bom-hit .st.src{color:var(--amber)}
+
+/* FAQ / CTA / footer */
+.faq{max-width:820px}
+.faq details{border-top:1px solid var(--hair)}
+.faq details:last-child{border-bottom:1px solid var(--hair)}
+.faq summary{padding:20px 2px;font-weight:500;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:56px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--dim);font-size:21px;font-weight:300;flex:none}
+.faq details[open] summary::after{content:"−"}
+.faq .a{padding:0 2px 22px;color:var(--mut);font-size:15px;line-height:1.7;max-width:720px}
+.cta{background:#000;color:#f5f5f7;border-radius:18px;padding:clamp(48px,7vw,80px) clamp(28px,6vw,72px);text-align:center}
+.cta h2{color:#fff}
+.cta p{color:#a1a1a6;margin:16px auto 32px;max-width:560px;font-size:17px;line-height:1.6}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.cta .btn-outline{background:transparent;color:#f5f5f7;border-color:#424245}
+.cta .btn-outline:hover{border-color:#f5f5f7}
+.cta .tel{width:100%;margin-top:18px;font-size:14px;color:#a1a1a6}
+.cta .tel b{color:#fff;font-weight:600}
+footer{background:var(--soft);padding:56px 0 36px;font-size:13.5px;color:var(--mut)}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+.foot-grid h5{font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:12px}
+.foot-grid a,.foot-grid p{display:block;color:var(--mut);padding:4px 0;line-height:1.6}
+.foot-grid a:hover{color:var(--ink)}
+.foot-about b{color:var(--ink);font-size:15px}
+.foot-bottom{padding-top:20px;display:flex;gap:10px 28px;flex-wrap:wrap;color:var(--dim);font-size:12.5px;line-height:1.7}
+
+/* 询价篮 */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:80;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:#fff;z-index:90;display:none;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.14);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.drawer.on{display:flex;animation:drawerIn .3s cubic-bezier(.2,.8,.25,1)}
+@keyframes drawerIn{from{transform:translateX(102%)}to{transform:none}}
+.drawer-head{padding:22px 26px 16px;display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--hair)}
+.drawer-head h3{font-size:21px;font-weight:600}
+.drawer-head span{color:var(--dim);font-size:13.5px}
+.drawer-head button{margin-left:auto;width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--mut);font-size:14px;align-self:center}
+.drawer-body{flex:1;overflow-y:auto;padding:8px 26px}
+.ditem{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid var(--hair);align-items:flex-start}
+.ditem .pn{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13.5px;font-weight:600;word-break:break-all}
+.ditem .ds{font-size:12.5px;color:var(--mut);margin-top:3px}
+.qty{display:flex;align-items:center;gap:6px;margin-top:12px}
+.qty button{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;font-size:15px;background:#fff}
+.qty input{width:82px;height:36px;text-align:center;border:1px solid var(--line);border-radius:8px;font-family:ui-monospace,Menlo,monospace;font-size:13px;outline:0}
+.qty input:focus{border-color:var(--accent)}
+.ditem .rm{margin-left:auto;flex:none;color:var(--accent);font-size:13.5px;padding:8px 2px;min-height:40px}
+.drawer-empty{text-align:center;color:var(--mut);padding:64px 10px;font-size:14.5px;line-height:1.7}
+.drawer-empty b{color:var(--ink);display:block;font-size:17px;font-weight:600;margin-bottom:8px}
+.drawer-form{padding:18px 26px 22px;border-top:1px solid var(--hair);display:grid;gap:10px}
+.drawer-form input,.drawer-form textarea{border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:14.5px;outline:0;width:100%;min-height:46px;background:#fff}
+.drawer-form input:focus,.drawer-form textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,102,204,.15)}
+.drawer-form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.drawer-form .hint{font-size:12px;color:var(--dim);text-align:center;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:13px 24px;border-radius:980px;font-size:14.5px;font-weight:500;z-index:120;transition:transform .35s;box-shadow:0 10px 32px rgba(0,0,0,.22);max-width:calc(100vw - 36px);text-align:center}
+.toast.on{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drawer.on{animation:none}}
+
+@media(max-width:980px){
+  .feature,.split{grid-template-columns:1fr}
+  .support-grid{grid-template-columns:1fr}
+  .apps{grid-template-columns:repeat(2,1fr)}
+  .process{grid-template-columns:repeat(2,1fr);gap:32px 28px}
+  .catalog-head{display:none}
+  .prow{grid-template-columns:minmax(0,1fr) 150px;grid-template-areas:"main price" "brand btn" "specs btn";gap:6px 20px;padding:20px 2px}
+  .prow .cell-main{grid-area:main}.prow .cell-brand{grid-area:brand}.prow .cell-specs{grid-area:specs}
+  .prow .cell-price{grid-area:price;text-align:right}.prow .cell-btn{grid-area:btn;align-self:center}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  section{padding:64px 0}
+  .nav-links{display:none;position:absolute;top:52px;left:0;right:0;flex-direction:column;gap:0;background:#fbfbfd;border-bottom:1px solid var(--hair);padding:8px 22px 16px}
+  .nav-links.open{display:flex}
+  .nav-links a{font-size:16px;padding:13px 0;border-bottom:1px solid var(--hair)}
+  .nav-links a:last-child{border-bottom:0}
+  .burger{display:block;margin-left:auto}
+  .basket-btn{margin-left:0}
+  .logo small{display:none}
+  .hero{padding-top:104px}
+  .hero-facts{grid-template-columns:repeat(2,1fr);margin-top:56px}
+  .fact{padding:22px 16px 24px 0}
+  .tile,.feature-tile{padding:32px 26px 28px}
+  .bom-box{grid-template-columns:1fr;padding:30px 24px;gap:32px}
+  .apps{grid-template-columns:1fr;gap:28px}
+  .process{grid-template-columns:1fr;gap:26px}
+  .brand-table .bname{width:38%}
+  .brand-table .bact{display:none}
+  .foot-grid{grid-template-columns:1fr;gap:30px}
+  .drawer-form .two{grid-template-columns:1fr}
+  .searchbar button{padding:0 18px}
+  .bom-score{gap:28px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a class="logo" href="#top">元狩国际贸易<small>东莞 · 玄德工业集团</small></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#lines">被动件</a>
+      <a href="#lines">主动件</a>
+      <a href="#catalog">现货目录</a>
+      <a href="#brands">品牌线</a>
+      <a href="#support">工程支持</a>
+      <a href="#bom">BOM 询价</a>
+      <a href="#contact">联系我们</a>
+    </div>
+    <button class="burger" id="burger" type="button" aria-label="打开菜单">☰</button>
+    <button class="basket-btn" id="openBasket" type="button">询价篮<span class="n" id="basketN" hidden>0</span></button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="kicker">元狩国际贸易（东莞）有限公司 · 玄德工业集团</p>
+    <h1>被动件与主动件，<br>一张 BOM 配齐。</h1>
+    <p class="sub">被动件代理<b>村田、松下、尼吉康、PSA 信昌、伊顿</b>；主动件代理<b>艾为电子、瑞萨 GreenPAK、君耀</b>与<b>伊顿电路保护</b>。东莞仓储与售后，料号、库存、交期一次问清。</p>
+    <div class="hero-links">
+      <a class="link-arrow" href="#catalog">查看现货目录</a>
+      <a class="link-arrow" href="#bom">BOM 整单询价</a>
+    </div>
+    <form class="searchbar" id="heroSearch">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="heroQ" type="search" placeholder="输入料号、品牌或类别，如 GRM188 / SLG46826 / 艾为" aria-label="输入料号搜索">
+      <button type="submit">搜索</button>
+    </form>
+    <div class="search-hints"><span>常用搜索：</span>
+      <button type="button" data-q="GRM188">GRM188 村田 MLCC</button>
+      <button type="button" data-q="SLG46826">SLG46826 GreenPAK</button>
+      <button type="button" data-q="awinic">艾为电子</button>
+      <button type="button" data-q="BLM18">BLM18 磁珠</button>
+      <button type="button" data-q="TVS">君耀 TVS</button>
+    </div>
+    <div class="hero-facts">
+      <div class="fact"><b>1988</b><span>玄德工业集团成立，专业电子元器件代理销售</span></div>
+      <div class="fact"><b>8 个品牌</b><span>村田 / 松下 / 尼吉康 / 信昌 / 伊顿 / 君耀 / 艾为 / 瑞萨</span></div>
+      <div class="fact"><b>两条产品线</b><span>被动件与主动件分开选型，合单报价</span></div>
+      <div class="fact"><b>东莞</b><span>分公司、仓储与售后服务部</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- 双线 -->
+<section class="lines-sec" id="lines">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>两条产品线，各有专职团队。</h2>
+      <p class="lede">被动件用量大、怕断供，靠多品牌互为备份；主动件决定功能与性能，靠选型和方案支持。两条线分开做，报价时合成为一张单。</p>
+    </div>
+    <div class="split">
+      <article class="tile">
+        <p class="line-name">被动元件</p>
+        <h3>电容、电感、磁珠、晶振</h3>
+        <p>整盘现货与拆盘样品，常用规格常备仓；村田、松下、尼吉康、信昌同规格可互替评估，缺料时有第二选择。</p>
+        <p class="brands">村田 Murata · 松下 Panasonic<br>尼吉康 Nichicon · PSA 信昌 · 伊顿 EATON</p>
+        <div class="cat-list" data-kind="passive">
+          <button type="button" data-cat="MLCC 贴片电容"><span>MLCC 贴片电容</span><span>›</span></button>
+          <button type="button" data-cat="固态/电解电容"><span>固态 / 电解电容</span><span>›</span></button>
+          <button type="button" data-cat="电感"><span>电感</span><span>›</span></button>
+          <button type="button" data-cat="磁珠/滤波"><span>磁珠 / 滤波</span><span>›</span></button>
+          <button type="button" data-cat="晶振"><span>晶振</span><span>›</span></button>
+          <button type="button" data-cat="合金电阻"><span>合金电阻</span><span>›</span></button>
+        </div>
+        <div class="go"><button class="btn btn-outline" type="button" data-goto-kind="passive">查看被动件目录</button></div>
+      </article>
+      <article class="tile">
+        <p class="line-name">主动件</p>
+        <h3>IC、混合信号与电路保护</h3>
+        <p>艾为的数模混合与电源管理 IC、瑞萨 GreenPAK 可配置混合信号、君耀与伊顿的保护器件，FAE 陪跑选型、样品与验证。</p>
+        <p class="brands">艾为电子 awinic · 瑞萨 Renesas GreenPAK<br>君耀 brightking · 伊顿 EATON 电路保护</p>
+        <div class="cat-list" data-kind="active">
+          <button type="button" data-cat="音频功放 IC"><span>音频功放 IC</span><span>›</span></button>
+          <button type="button" data-cat="电源管理 IC"><span>电源管理 IC</span><span>›</span></button>
+          <button type="button" data-cat="信号链 / 接口 IC"><span>信号链 / 接口 IC</span><span>›</span></button>
+          <button type="button" data-cat="GreenPAK 可配置混合信号"><span>GreenPAK 可配置混合信号</span><span>›</span></button>
+          <button type="button" data-cat="TVS 瞬态抑制"><span>TVS / MOV / ESD 保护</span><span>›</span></button>
+          <button type="button" data-cat="PTC/PPTC 自恢复保险丝"><span>PTC / PPTC 保险丝</span><span>›</span></button>
+        </div>
+        <div class="go"><button class="btn btn-outline" type="button" data-goto-kind="active">查看主动件目录</button></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 新增主动件品牌线 -->
+<section id="new-lines">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>主动件新增两条品牌线。</h2>
+      <p class="lede">艾为电子补齐数模混合、电源管理与信号链 IC；瑞萨 GreenPAK 用一颗可配置器件替代多颗分立逻辑与模拟器件。两条线均可询价、索样与选型支持。</p>
+    </div>
+    <div class="feature">
+      <article class="feature-tile">
+        <p class="brand-en">awinic · 上海艾为电子</p>
+        <h3>数模混合、电源管理、信号链 IC</h3>
+        <p>艾为电子专注高性能数模混合信号、电源管理与信号链芯片，产品型号近 2,000 款，音频功放与马达驱动为其优势品类，广泛用于消费电子、工业互联与汽车电子。</p>
+        <table class="spec-table">
+          <tr><th>主要品类</th><td>音频功放、马达驱动、电源管理、信号链、接口与保护开关</td></tr>
+          <tr><th>产品规模</th><td>40 余个产品子类，近 2,000 款型号</td></tr>
+          <tr><th>应用</th><td>智能终端、穿戴与音频、工业与机器人、汽车座舱与车身电子</td></tr>
+          <tr><th>我们提供</th><td>选型与替代评估、样品申请、批量报价与交期确认</td></tr>
+        </table>
+        <div class="go">
+          <button class="btn btn-primary" type="button" data-search-q="awinic">查看艾为料号</button>
+          <a class="link-arrow" href="#bom">把料号发给我们询价</a>
+        </div>
+      </article>
+      <article class="feature-tile">
+        <p class="brand-en">Renesas · 瑞萨电子</p>
+        <h3>GreenPAK 可配置混合信号 IC</h3>
+        <p>GreenPAK 把模拟比较器、逻辑门、计数器/延时、振荡器等模块集成在一颗小封装器件里，通过图形化工具 Go Configure 配置，无需写代码，即可替代板上多颗分立器件，省面积、降 BOM 成本。</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 520 150" role="img" aria-label="GreenPAK 内部模块示意：输入经模拟比较器、逻辑与计数延时模块配置后输出">
+            <g font-family="-apple-system,'PingFang SC',sans-serif" font-size="13" fill="#1d1d1f">
+              <rect x="8" y="52" width="86" height="46" rx="8" fill="#fff" stroke="#d2d2d7"/>
+              <text x="51" y="80" text-anchor="middle">GPIO 输入</text>
+              <rect x="150" y="14" width="104" height="46" rx="8" fill="#fff" stroke="#d2d2d7"/>
+              <text x="202" y="42" text-anchor="middle">模拟比较器</text>
+              <rect x="150" y="90" width="104" height="46" rx="8" fill="#fff" stroke="#d2d2d7"/>
+              <text x="202" y="118" text-anchor="middle">LUT / DFF 逻辑</text>
+              <rect x="300" y="52" width="104" height="46" rx="8" fill="#fff" stroke="#0066cc"/>
+              <text x="352" y="80" text-anchor="middle">计数器 / 延时</text>
+              <rect x="440" y="52" width="72" height="46" rx="8" fill="#1d1d1f"/>
+              <text x="476" y="80" text-anchor="middle" fill="#fff">输出</text>
+              <g stroke="#86868b" stroke-width="1.5" fill="none">
+                <path d="M94 66 L150 40"/><path d="M94 86 L150 112"/>
+                <path d="M254 40 L300 66"/><path d="M254 112 L300 86"/>
+                <path d="M404 75 L440 75"/>
+              </g>
+            </g>
+          </svg>
+          <figcaption>模块可编程互连 · Go Configure 图形化设计 · 代表料号 SLG46826、SLG46621、SLG47525</figcaption>
+        </figure>
+        <div class="go">
+          <button class="btn btn-primary" type="button" data-search-q="GreenPAK">查看 GreenPAK 料号</button>
+          <a class="link-arrow" href="#support">申请样品与设计支持</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 现货目录 -->
+<section class="catalog-sec" id="catalog" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:28px">
+      <h2>现货目录</h2>
+      <p class="lede">按品牌与类别列出常用料号。参考价与库存状态为示例，实际以询价回复的数量、批次与交期为准；目录外料号可一并询价寻源。</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="产品线筛选">
+      <button class="tab on-all" type="button" data-kind="all">全部</button>
+      <button class="tab" type="button" data-kind="passive">被动件</button>
+      <button class="tab" type="button" data-kind="active">主动件</button>
+    </div>
+    <div class="cat-filters" id="catFilters"></div>
+    <p class="result-line" id="resultLine"></p>
+    <div class="catalog-head" aria-hidden="true"><span>料号 / 说明</span><span>品牌 / 类别</span><span>关键规格</span><span>参考价 / 库存</span><span></span></div>
+    <div id="grid"></div>
+    <p class="catalog-note">注：艾为电子、PSA 信昌等部分品类按规格询价，请在询价备注中写明封装、电压、电流等关键参数；GreenPAK 可提供空白器件或按您的配置文件预编程交付，询价时请注明。</p>
+  </div>
+</section>
+
+<!-- 品牌线 -->
+<section id="brands" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>品牌线</h2>
+      <p class="lede">被动件五品牌互为备份，主动件四条线覆盖 IC、混合信号与电路保护。点「查料号」可直接筛选目录。</p>
+    </div>
+    <div class="brand-group">
+      <h3>被动件</h3>
+      <p class="group-sub">电容、电感、磁珠、晶振、电阻与超级电容</p>
+      <table class="brand-table">
+        <tr><td class="bname">村田<small>Murata</small></td><td class="bprod">贴片电容（MLCC）、晶振、磁珠、电感</td><td class="bact"><button type="button" data-search-q="Murata">查料号 ›</button></td></tr>
+        <tr><td class="bname">松下<small>Panasonic</small></td><td class="bprod">固态电容、电解电容、叠层电容</td><td class="bact"><button type="button" data-search-q="Panasonic">查料号 ›</button></td></tr>
+        <tr><td class="bname">尼吉康<small>Nichicon</small></td><td class="bprod">固态电容、电解电容</td><td class="bact"><button type="button" data-search-q="Nichicon">查料号 ›</button></td></tr>
+        <tr><td class="bname">PSA 信昌<small>PSA</small></td><td class="bprod">贴片电容、合金电阻、一体成型电感</td><td class="bact"><button type="button" data-search-q="PSA">查料号 ›</button></td></tr>
+        <tr><td class="bname">伊顿<small>EATON</small></td><td class="bprod">RF 电感、功率电感、保险丝、磁珠、超级电容</td><td class="bact"><button type="button" data-search-q="EATON 伊顿">查料号 ›</button></td></tr>
+      </table>
+    </div>
+    <div class="brand-group" style="margin-bottom:0">
+      <h3>主动件</h3>
+      <p class="group-sub">数模混合与电源管理 IC、可配置混合信号、电路保护器件</p>
+      <table class="brand-table">
+        <tr><td class="bname">艾为电子<span class="new-tag">新增</span><small>awinic</small></td><td class="bprod">高性能数模混合信号、电源管理、信号链 IC；音频功放、马达驱动、接口与保护开关，近 2,000 款型号</td><td class="bact"><button type="button" data-search-q="awinic">查料号 ›</button></td></tr>
+        <tr><td class="bname">瑞萨 GreenPAK<span class="new-tag">新增</span><small>Renesas</small></td><td class="bprod">可配置混合信号 IC：模拟比较器、LUT/DFF 逻辑、计数器/延时、振荡器可编程互连，Go Configure 图形化设计</td><td class="bact"><button type="button" data-search-q="GreenPAK">查料号 ›</button></td></tr>
+        <tr><td class="bname">君耀<small>brightking</small></td><td class="bprod">MOV 压敏电阻、TVS、GDT 陶瓷气体放电管、SPG 玻璃气体放电管、PTC 自恢复保险丝、ESD 静电保护</td><td class="bact"><button type="button" data-search-q="brightking">查料号 ›</button></td></tr>
+        <tr><td class="bname">伊顿电路保护<small>EATON</small></td><td class="bprod">TVS、ESD、PPTC 电路保护元件</td><td class="bact"><button type="button" data-search-q="EATON 伊顿">查料号 ›</button></td></tr>
+      </table>
+    </div>
+    <p class="catalog-note">被动件与君耀、伊顿品牌线据东莞元狩国际贸易公开资料整理（<a href="https://www.linkedin.com/company/%E5%85%83%E7%8B%A9%E5%9C%8B%E9%9A%9B%E8%B2%BF%E6%98%93%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8" target="_blank" rel="noopener">公开资料</a>）；艾为电子与瑞萨 GreenPAK 为主动件新增品牌线。</p>
+  </div>
+</section>
+
+<!-- 工程支持 -->
+<section id="support" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>工程支持</h2>
+      <p class="lede">报价之外，我们配合选型、替代、样品与量产交付。以下服务在询价时一并提出即可。</p>
+    </div>
+    <div class="support-grid">
+      <div class="feat"><span class="no">01</span><div><h4>选型与替代</h4><p>新项目按参数与封装选料；老项目找引脚兼容、参数对齐的替代料，并标注认证风险。艾为与 GreenPAK 提供方案级选型建议。</p></div></div>
+      <div class="feat"><span class="no">02</span><div><h4>GreenPAK 设计支持</h4><p>协助用 Go Configure 把分立逻辑、延时、比较器电路收进一颗 GreenPAK；可提供开发板与样品，量产可预编程交付。</p></div></div>
+      <div class="feat"><span class="no">03</span><div><h4>BOM 降本</h4><p>整张 BOM 逐项核对：被动件合并规格、多品牌同规格互替、保护器件参数优化、用量梯度报价。降本清单逐项标注风险，确认后再换。</p></div></div>
+      <div class="feat"><span class="no">04</span><div><h4>缺料寻源</h4><p>目录外与急缺料号走寻源通道，回复渠道、批次与检测安排，由您决定是否接受，不混货。</p></div></div>
+      <div class="feat"><span class="no">05</span><div><h4>品质与追溯</h4><p>代理渠道、原包装、日期码与批次可查；入库抽测留档，品质问题先行换货或退货，再向原厂追责。</p></div></div>
+      <div class="feat"><span class="no">06</span><div><h4>备货与分批交付</h4><p>量产客户可谈备货与分批交付（VMI / JIT），按生产计划领料，降低自有库存占用。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOM 工具 -->
+<section class="bom-sec" id="bom">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>BOM 整单询价</h2>
+      <p class="lede">一行一个料号，可带数量。工具即时匹配现货目录；未匹配的料号也会进入询价单，由寻源团队一并报价。</p>
+    </div>
+    <div class="bom-box">
+      <div>
+        <label for="bomInput">粘贴 BOM 料号</label>
+        <textarea id="bomInput" placeholder="GRM188R71H104KA93D  10000&#10;SLG46826V  3000&#10;AW37417FDR  5000&#10;SMBJ5.0A  3000"></textarea>
+        <div class="bom-actions">
+          <button class="btn btn-primary" type="button" id="bomAnalyze">分析匹配度</button>
+          <button class="btn btn-outline" type="button" id="bomDemo">填入示例 BOM</button>
+        </div>
+      </div>
+      <div class="bom-out" id="bomOut">
+        <h5>匹配结果</h5>
+        <p>分析后这里会列出：哪些料号在目录内、哪些需要寻源报价。确认后一键加入询价篮，生成询价单发给我们。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 应用与流程 -->
+<section id="apps">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>应用领域</h2>
+    </div>
+    <div class="apps">
+      <article class="app"><h4>消费电子与音频</h4><p>艾为音频功放与马达驱动、村田 MLCC 与磁珠，旺季提前锁料。</p><p class="tags">智能终端 · 穿戴 · 音箱 · 智能家居</p></article>
+      <article class="app"><h4>汽车电子</h4><p>车规被动件、电路保护与信号链 IC，批次追溯与资料配合。</p><p class="tags">智能座舱 · 车身电子 · 照明</p></article>
+      <article class="app"><h4>工业控制</h4><p>长生命周期供货，停产预警与替代方案提前介入。</p><p class="tags">PLC · 伺服驱动 · 机器人</p></article>
+      <article class="app"><h4>电源与新能源</h4><p>固态/电解电容、电感、电源管理 IC 与保护器件成套搭配。</p><p class="tags">BMS · 充电桩 · 光伏逆变</p></article>
+      <article class="app"><h4>物联网与通信</h4><p>晶振、射频电感、ESD 保护与 GreenPAK 时序/复位逻辑。</p><p class="tags">4G / NB-IoT · 网关 · 仪表</p></article>
+      <article class="app"><h4>医疗电子</h4><p>高可靠选型与完整追溯链，变更通知第一时间同步。</p><p class="tags">监护设备 · 体外诊断 · PCN 管理</p></article>
+    </div>
+
+    <div class="sec-head" style="margin-top:88px">
+      <h2>合作流程</h2>
+    </div>
+    <div class="process">
+      <div class="step"><span class="t">工作时间内 2 小时回复</span><b>询价报价</b><p>发料号或整张 BOM，价格、库存、交期一次回清。</p></div>
+      <div class="step"><span class="t">约 48 小时寄出</span><b>样品验证</b><p>样品寄出，FAE 跟进调试与替代验证。</p></div>
+      <div class="step"><span class="t">小批量</span><b>试产</b><p>小批量供货，品质与一致性问题闭环处理。</p></div>
+      <div class="step"><span class="t">量产</span><b>备货交付</b><p>按计划备货、分批交付，VMI / JIT 可谈。</p></div>
+      <div class="step"><span class="t">长期</span><b>售后与预警</b><p>停产、涨价、交期异动提前通知，并给出替代方案。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head"><h2>常见问题</h2></div>
+    <div class="faq">
+      <details><summary>你们代理哪些品牌？</summary><div class="a">被动件：村田、松下、尼吉康、PSA 信昌、伊顿。主动件：艾为电子 awinic、瑞萨 Renesas GreenPAK、君耀 brightking、伊顿电路保护。目录外料号可寻源，但会明确告知渠道与检测安排，由您决定是否接受。</div></details>
+      <details><summary>艾为电子可以索样和选型吗？</summary><div class="a">可以。告诉我们应用（音频、马达、电源、接口等）、关键参数与预计用量，我们给出候选型号、样品与批量报价；已有在用型号也可评估替代。</div></details>
+      <details><summary>GreenPAK 需要写代码吗？能预编程交付吗？</summary><div class="a">不需要写代码，用 Go Configure 图形化工具拖放模块、连线配置。量产时可按您的配置文件预编程交付，也可供空白器件自行烧录；询价时请注明。</div></details>
+      <details><summary>最小起订量是多少？</summary><div class="a">现货被动件支持整盘与常用规格拆盘；主动件与保护器件支持样品与小批量试产。量产按数量梯度报价，梯度写在报价单上。</div></details>
+      <details><summary>报价包含什么？要等多久？</summary><div class="a">工作时间内询价 2 小时内回复，整张 BOM 视项数当天回清。报价含 13% 增值税专票，运费与账期在报价单中单独列明。</div></details>
+      <details><summary>出现品质问题怎么办？</summary><div class="a">先行处理：换货、退货或赔付先落地；随后凭批次追溯与检测报告向原厂追责，结果同步给您。</div></details>
+      <details><summary>账期与付款方式？</summary><div class="a">新客户首单款到发货，合作稳定后可申请月结账期；对公转账、承兑均可，具体在合同中约定。</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" style="padding-top:20px">
+  <div class="wrap">
+    <div class="cta">
+      <h2>把下一张 BOM 发给我们报价。</h2>
+      <p>不绑量。价格、库存、交期与替代建议一次回复，对比之后再决定。</p>
+      <div class="cta-row">
+        <button class="btn btn-primary" type="button" data-open-basket>打开询价篮</button>
+        <a class="btn btn-outline" href="#bom">粘贴 BOM 整单询价</a>
+        <p class="tel">销售热线 <b>400-880-XXXX</b> · sales@yuanshou.example · 周一至周六 9:00–18:30</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <b>元狩国际贸易（东莞）有限公司</b>
+        <p style="margin-top:10px">玄德工业集团旗下电子元器件代理商。被动件与主动件供应、FAE 工程支持与供应链配合。</p>
+        <p>广东 · 东莞（分公司 / 仓储售后）</p>
+      </div>
+      <div>
+        <h5>被动件</h5>
+        <a href="#catalog" data-foot-kind="passive">村田 MLCC / 磁珠 / 晶振</a>
+        <a href="#catalog" data-foot-kind="passive">松下固态 / 电解电容</a>
+        <a href="#catalog" data-foot-kind="passive">尼吉康电容</a>
+        <a href="#catalog" data-foot-kind="passive">PSA 信昌 / 伊顿电感</a>
+      </div>
+      <div>
+        <h5>主动件</h5>
+        <a href="#catalog" data-search-q="awinic">艾为电子 awinic</a>
+        <a href="#catalog" data-search-q="GreenPAK">瑞萨 GreenPAK</a>
+        <a href="#catalog" data-foot-kind="active">君耀 TVS / MOV / ESD</a>
+        <a href="#catalog" data-foot-kind="active">伊顿电路保护</a>
+      </div>
+      <div>
+        <h5>联系我们</h5>
+        <p>销售热线：400-880-XXXX</p>
+        <p>邮箱：sales@yuanshou.example</p>
+        <p>工作时间：周一至周六 9:00–18:30</p>
+        <a href="#bom">BOM 整单询价 ›</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 元狩国际贸易（东莞）有限公司</span>
+      <span>村田 · 松下 · 尼吉康 · 伊顿 · PSA 信昌 · 君耀 · 艾为电子 · 瑞萨 GreenPAK</span>
+      <span>库存、参考价与联系方式为示例，上线前替换为真实信息</span>
+    </div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="询价篮">
+  <div class="drawer-head">
+    <h3>询价篮</h3><span id="drawerCount"></span>
+    <button type="button" id="closeDrawer" aria-label="关闭询价篮">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <form class="drawer-form" id="inquiryForm">
+    <div class="two">
+      <input id="fName" type="text" placeholder="您的称呼 *" autocomplete="name">
+      <input id="fCompany" type="text" placeholder="公司名称" autocomplete="organization">
+    </div>
+    <input id="fContact" type="text" placeholder="手机 / 微信 / 邮箱 *" autocomplete="tel">
+    <textarea id="fNote" rows="2" placeholder="备注：目标价、交期、样品需求、GreenPAK 是否预编程…"></textarea>
+    <button class="btn btn-primary" type="submit">生成询价单并复制</button>
+    <button class="btn btn-outline" type="button" id="mailBtn">用邮件发送询价单</button>
+    <p class="hint">询价单复制后粘贴到微信或邮件发给我们，工作时间内 2 小时回复报价。</p>
+  </form>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var PRODUCTS = [
+  /* 被动件：村田 / 松下 / 尼吉康 / PSA信昌 / 伊顿 */
+  {pn:"GRM188R71H104KA93D",kind:"passive",cat:"MLCC 贴片电容",brand:"Murata 村田",desc:"MLCC 贴片电容 100nF ±10% 50V X7R，去耦主力规格。",specs:["0603","100nF","50V","X7R"],price:"¥0.018",stock:"in",lead:"示例库存 · 待确认"},
+  {pn:"GRM21BR61E226ME44L",kind:"passive",cat:"MLCC 贴片电容",brand:"Murata 村田",desc:"MLCC 22µF ±20% 25V X5R，DC/DC 输出滤波。",specs:["0805","22µF","25V","X5R"],price:"¥0.16",stock:"low",lead:"示例库存 · 待确认"},
+  {pn:"BLM18PG121SN1D",kind:"passive",cat:"磁珠/滤波",brand:"Murata 村田",desc:"铁氧体磁珠 120Ω@100MHz 2A，电源线 EMI 抑制。",specs:["0603","120Ω","2A"],price:"¥0.05",stock:"in",lead:"示例库存 · 待确认"},
+  {pn:"LQM21PN2R2NG0L",kind:"passive",cat:"电感",brand:"Murata 村田",desc:"绕线电感 2.2µH，高频特性好，射频与电源滤波两用。",specs:["0805","2.2µH"],price:"¥0.11",stock:"in",lead:"示例库存 · 待确认"},
+  {pn:"CSTNE16M0VH5L000R0",kind:"passive",cat:"晶振",brand:"Murata 村田",desc:"陶瓷谐振器 16MHz 带负载电容，MCU 时钟常用规格。",specs:["16MHz","陶瓷谐振器"],price:"¥0.35",stock:"in",lead:"示例库存 · 待确认"},
+  {pn:"EEU-FR1E101",kind:"passive",cat:"固态/电解电容",brand:"Panasonic 松下",desc:"低阻抗铝电解电容 100µF 25V，电源滤波主力。",specs:["直插","100µF","25V","低ESR"],price:"¥0.42",stock:"in",lead:"示例库存 · 待确认"},
+  {pn:"EEE-FK1E101P",kind:"passive",cat:"固态/电解电容",brand:"Panasonic 松下",desc:"贴片铝电解电容 100µF 25V，SMT 电源板常用。",specs:["贴片","100µF","25V"],price:"¥0.55",stock:"in",lead:"示例库存 · 待确认"},
+  {pn:"EEH-ZA1E101P",kind:"passive",cat:"固态/电解电容",brand:"Panasonic 松下",desc:"混合型铝电解电容 100µF 25V，低 ESR 长寿命。",specs:["贴片","100µF","25V","混合型"],price:"¥1.20",stock:"low",lead:"示例库存 · 待确认"},
+  {pn:"ECHU1H104GX5",kind:"passive",cat:"MLCC 贴片电容",brand:"Panasonic 松下",desc:"叠层薄膜电容 100nF 50V，信号耦合与滤波。",specs:["1206","100nF","50V","薄膜"],price:"¥0.28",stock:"in",lead:"示例库存 · 待确认"},
+  {pn:"UUD1E101MCL1GS",kind:"passive",cat:"固态/电解电容",brand:"Nichicon 尼吉康",desc:"贴片铝电解电容 100µF 25V，通用电源滤波。",specs:["贴片","100µF","25V"],price:"¥0.48",stock:"in",lead:"示例库存 · 待确认"},
+  {pn:"UES1E101MPM",kind:"passive",cat:"固态/电解电容",brand:"Nichicon 尼吉康",desc:"双极性铝电解电容 100µF 25V，音频与耦合应用。",specs:["直插","100µF","25V","双极性"],price:"¥0.65",stock:"in",lead:"示例库存 · 待确认"},
+  {pn:"PSA MLCC 0603 104K",kind:"passive",cat:"MLCC 贴片电容",brand:"PSA 信昌",desc:"贴片电容 100nF 50V X7R，可与村田同规格互替评估（按规格询价）。",specs:["0603","100nF","50V","X7R"],price:"询价",stock:"in",lead:"按规格报价"},
+  {pn:"PSA 合金电阻 2512 R010",kind:"passive",cat:"合金电阻",brand:"PSA 信昌",desc:"合金采样电阻 10mΩ 1W，电流检测常用（按规格询价）。",specs:["2512","10mΩ","1W"],price:"询价",stock:"in",lead:"按规格报价"},
+  {pn:"PSA 一体成型电感 4R7",kind:"passive",cat:"电感",brand:"PSA 信昌",desc:"一体成型功率电感 4.7µH，大电流低损耗（按规格询价）。",specs:["一体成型","4.7µH"],price:"询价",stock:"low",lead:"按规格报价"},
+  {pn:"DR73-4R7-R",kind:"passive",cat:"电感",brand:"EATON 伊顿",desc:"功率电感 4.7µH，DC/DC 储能电感主力规格。",specs:["7.3mm","4.7µH","功率电感"],price:"¥0.85",stock:"in",lead:"示例库存 · 待确认"},
+  {pn:"0603HP-10NXGLU",kind:"passive",cat:"电感",brand:"EATON 伊顿",desc:"RF 电感 10nH 高 Q 值，射频匹配与滤波。",specs:["0603","10nH","RF"],price:"¥0.30",stock:"in",lead:"示例库存 · 待确认"},
+  {pn:"HV1020-2R7106-R",kind:"passive",cat:"固态/电解电容",brand:"EATON 伊顿",desc:"超级电容 10F 2.7V，备电与能量缓冲。",specs:["超级电容","10F","2.7V"],price:"¥6.80",stock:"low",lead:"示例库存 · 待确认"},
+  /* 主动件：艾为电子 awinic */
+  {pn:"awinic 音频功放系列",kind:"active",cat:"音频功放 IC",brand:"awinic 艾为电子",desc:"高性能音频功放 IC，覆盖智能终端、音箱与穿戴设备（按功率与封装询价）。",specs:["音频功放","数模混合"],price:"询价",stock:"in",lead:"按规格报价 · 可索样"},
+  {pn:"AW37417FDR",kind:"active",cat:"电源管理 IC",brand:"awinic 艾为电子",desc:"DC-DC 电源管理芯片，板级供电转换。",specs:["DC-DC","电源管理"],price:"询价",stock:"in",lead:"示例库存 · 待确认"},
+  {pn:"awinic 电源管理系列",kind:"active",cat:"电源管理 IC",brand:"awinic 艾为电子",desc:"DC-DC、LDO、负载开关与端口保护开关等电源管理 IC（按规格询价）。",specs:["DC-DC","LDO","负载开关"],price:"询价",stock:"in",lead:"按规格报价 · 可索样"},
+  {pn:"AW39102DNR",kind:"active",cat:"信号链 / 接口 IC",brand:"awinic 艾为电子",desc:"2 路双向电平转换芯片，0.5V–6.5V，DFN 封装。",specs:["电平转换","2路","DFN"],price:"询价",stock:"in",lead:"示例库存 · 待确认"},
+  {pn:"awinic 信号链 / 接口系列",kind:"active",cat:"信号链 / 接口 IC",brand:"awinic 艾为电子",desc:"模拟开关、电平转换、接口与复位芯片等信号链 IC（按规格询价）。",specs:["模拟开关","接口","复位"],price:"询价",stock:"in",lead:"按规格报价 · 可索样"},
+  {pn:"awinic 马达驱动系列",kind:"active",cat:"马达驱动 IC",brand:"awinic 艾为电子",desc:"直流与步进马达驱动 IC，用于振动反馈、镜头与运动控制（按规格询价）。",specs:["马达驱动","Haptic"],price:"询价",stock:"low",lead:"按规格报价 · 可索样"},
+  /* 主动件：瑞萨 GreenPAK */
+  {pn:"SLG46826V",kind:"active",cat:"GreenPAK 可配置混合信号",brand:"Renesas 瑞萨 GreenPAK",desc:"可配置混合信号 IC：17 GPIO、4 路模拟比较器、LUT/DFF 逻辑、计数器/延时、I2C，双电源 2.3–5.5V / 1.71–5.5V。",specs:["STQFN-20","2.0×3.0mm","17 GPIO","I2C"],price:"询价",stock:"in",lead:"可索样 · 可预编程"},
+  {pn:"SLG46621",kind:"active",cat:"GreenPAK 可配置混合信号",brand:"Renesas 瑞萨 GreenPAK",desc:"GreenPAK 可配置混合信号 IC，替代分立逻辑、延时与比较器电路（按封装询价）。",specs:["GreenPAK","可编程"],price:"询价",stock:"in",lead:"可索样 · 可预编程"},
+  {pn:"SLG47525",kind:"active",cat:"GreenPAK 可配置混合信号",brand:"Renesas 瑞萨 GreenPAK",desc:"GreenPAK 可配置混合信号 IC，适用于电源时序、复位与状态机整合（按封装询价）。",specs:["GreenPAK","可编程"],price:"询价",stock:"low",lead:"可索样 · 可预编程"},
+  {pn:"SLG46120V",kind:"active",cat:"GreenPAK 可配置混合信号",brand:"Renesas 瑞萨 GreenPAK",desc:"小封装 GreenPAK，适合空间受限的逻辑与时序整合。",specs:["GreenPAK","小封装"],price:"询价",stock:"in",lead:"可索样 · 可预编程"},
+  {pn:"SLG46537V",kind:"active",cat:"GreenPAK 可配置混合信号",brand:"Renesas 瑞萨 GreenPAK",desc:"GreenPAK 可配置混合信号 IC，模拟与数字模块可编程互连。",specs:["GreenPAK","可编程"],price:"询价",stock:"in",lead:"可索样 · 可预编程"},
+  /* 主动件：君耀 / 伊顿电路保护 */
+  {pn:"SMBJ5.0A",kind:"active",cat:"TVS 瞬态抑制",brand:"brightking 君耀",desc:"TVS 瞬态电压抑制二极管 5V 600W，电源口浪涌防护。",specs:["SMB","5V","600W"],price:"¥0.45",stock:"in",lead:"示例库存 · 待确认"},
+  {pn:"SMBJ33A",kind:"active",cat:"TVS 瞬态抑制",brand:"brightking 君耀",desc:"TVS 33V 600W，24V 工业电源浪涌防护。",specs:["SMB","33V","600W"],price:"¥0.48",stock:"in",lead:"示例库存 · 待确认"},
+  {pn:"07D471K",kind:"active",cat:"MOV 压敏电阻",brand:"brightking 君耀",desc:"MOV 压敏电阻 470V，AC 输入浪涌吸收主力规格。",specs:["7mm","470V","MOV"],price:"¥0.38",stock:"in",lead:"示例库存 · 待确认"},
+  {pn:"14D471K",kind:"active",cat:"MOV 压敏电阻",brand:"brightking 君耀",desc:"MOV 压敏电阻 470V 大通流，电源防雷常用。",specs:["14mm","470V","MOV"],price:"¥0.72",stock:"in",lead:"示例库存 · 待确认"},
+  {pn:"2R090L-8",kind:"active",cat:"GDT/SPG 放电管",brand:"brightking 君耀",desc:"GDT 陶瓷气体放电管 90V，通信与安防防雷。",specs:["GDT","90V"],price:"¥0.85",stock:"low",lead:"示例库存 · 待确认"},
+  {pn:"SPG 玻璃放电管系列",kind:"active",cat:"GDT/SPG 放电管",brand:"brightking 君耀",desc:"SPG 玻璃气体放电管，按击穿电压规格询价。",specs:["SPG","玻璃放电管"],price:"询价",stock:"in",lead:"按规格报价"},
+  {pn:"JK1206-050",kind:"active",cat:"PTC/PPTC 自恢复保险丝",brand:"brightking 君耀",desc:"PTC 自恢复保险丝 0.5A，USB 与端口过流保护。",specs:["1206","0.5A","PTC"],price:"¥0.22",stock:"in",lead:"示例库存 · 待确认"},
+  {pn:"ESD 保护二极管 5V",kind:"active",cat:"ESD 静电保护",brand:"brightking 君耀",desc:"单路 ESD 静电保护 5V，USB / 按键接口防护（按规格询价）。",specs:["SOD-323","5V","ESD"],price:"询价",stock:"in",lead:"按规格报价"},
+  {pn:"SMD1206P050TF",kind:"active",cat:"PTC/PPTC 自恢复保险丝",brand:"EATON 伊顿",desc:"PPTC 自恢复保险丝 0.5A，电路过流保护。",specs:["1206","0.5A","PPTC"],price:"¥0.35",stock:"in",lead:"示例库存 · 待确认"},
+  {pn:"0603FA2000P",kind:"active",cat:"保险丝",brand:"EATON 伊顿",desc:"贴片保险丝 2A 32V，板级过流保护。",specs:["0603","2A","32V"],price:"¥0.18",stock:"in",lead:"示例库存 · 待确认"},
+  {pn:"EATON TVS/ESD 保护系列",kind:"active",cat:"ESD 静电保护",brand:"EATON 伊顿",desc:"TVS、ESD 电路保护元件，按电压与封装规格询价。",specs:["TVS","ESD","电路保护"],price:"询价",stock:"in",lead:"按规格报价"}
+];
+
+var state = { kind:"all", cat:"全部", q:"" };
+var basket = {};
+var grid = document.getElementById("grid");
+var catFilters = document.getElementById("catFilters");
+var resultLine = document.getElementById("resultLine");
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function catsFor(kind){
+  var seen = {}, out = ["全部"];
+  PRODUCTS.forEach(function(p){ if((kind==="all"||p.kind===kind) && !seen[p.cat]){seen[p.cat]=1;out.push(p.cat);} });
+  return out;
+}
+function renderCats(){
+  catFilters.innerHTML = catsFor(state.kind).map(function(c){
+    return '<button type="button" data-cat="'+esc(c)+'" class="'+(state.cat===c?"on":"")+'">'+esc(c)+"</button>";
+  }).join("");
+}
+function filtered(){
+  var q = state.q.trim().toLowerCase();
+  return PRODUCTS.filter(function(p){
+    if(state.kind!=="all" && p.kind!==state.kind) return false;
+    if(state.cat!=="全部" && p.cat!==state.cat) return false;
+    if(q){
+      var hay = (p.pn+" "+p.brand+" "+p.desc+" "+p.cat+" "+p.specs.join(" ")).toLowerCase();
+      /* 品牌别名：让「艾为」「瑞萨」「村田」等中文词也能命中 */
+      var alias = {"艾为":"awinic","瑞萨":"renesas greenpak","村田":"murata","松下":"panasonic","尼吉康":"nichicon","君耀":"brightking","伊顿":"eaton","信昌":"psa"};
+      Object.keys(alias).forEach(function(k){ if(hay.indexOf(alias[k])>-1) hay += " " + k; });
+      if(hay.indexOf(q)===-1) return false;
+    }
+    return true;
+  });
+}
+function render(){
+  renderCats();
+  var list = filtered();
+  var kindName = state.kind==="passive"?"被动件":state.kind==="active"?"主动件":"全部产品线";
+  resultLine.innerHTML = "共 <b>"+list.length+"</b> 个料号 · "+kindName+(state.cat!=="全部"?" · "+esc(state.cat):"")+(state.q?" · 搜索「"+esc(state.q)+"」":"");
+  if(!list.length){
+    grid.innerHTML = '<div class="empty"><b>目录里没有这个料号</b>把料号加入询价篮，我们寻源后回复价格与交期。<br><br><button class="btn btn-primary" type="button" id="emptyAsk">把「'+esc(state.q||"该料号")+'」加入询价</button></div>';
+    var b = document.getElementById("emptyAsk");
+    if(b) b.addEventListener("click",function(){ addCustom(state.q||"待寻源料号",1000); });
+    return;
+  }
+  grid.innerHTML = list.map(function(p){
+    var inBasket = !!basket[p.pn];
+    var stockCls = p.stock==="in"?"in":p.stock==="low"?"low":"out";
+    return '<article class="prow">'
+      + '<div class="cell-main"><div class="pn">'+esc(p.pn)+'</div><p class="desc">'+esc(p.desc)+'</p></div>'
+      + '<div class="cell-brand"><div class="brand">'+esc(p.brand)+'</div><div class="cat">'+esc(p.cat)+'</div><span class="kind-tag">'+(p.kind==="passive"?"被动件":"主动件")+'</span></div>'
+      + '<div class="cell-specs specs">'+p.specs.map(esc).join("<br>")+'</div>'
+      + '<div class="cell-price"><div class="price">'+esc(p.price)+(p.price!=="询价"?"<small>参考价 / pcs</small>":"")+'</div><div class="stock '+stockCls+'">'+esc(p.lead)+'</div></div>'
+      + '<div class="cell-btn"><button type="button" class="add-btn'+(inBasket?" added":"")+'" data-add="'+esc(p.pn)+'">'+(inBasket?"已加入":"加入询价")+'</button></div>'
+      + '</article>';
+  }).join("");
+}
+function setKind(kind, cat){
+  state.kind = kind; state.cat = cat || "全部";
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.className = "tab" + (t.getAttribute("data-kind")===kind ? " on-"+kind : "");
+  });
+  render();
+}
+document.querySelectorAll(".tab").forEach(function(t){
+  t.addEventListener("click",function(){ setKind(t.getAttribute("data-kind")); });
+});
+catFilters.addEventListener("click",function(e){
+  var b = e.target.closest("[data-cat]"); if(!b) return;
+  state.cat = b.getAttribute("data-cat"); render();
+});
+document.querySelectorAll("[data-goto-kind]").forEach(function(b){
+  b.addEventListener("click",function(){
+    state.q=""; document.getElementById("heroQ").value="";
+    setKind(b.getAttribute("data-goto-kind"));
+    document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
+  });
+});
+document.querySelectorAll(".cat-list").forEach(function(g){
+  g.addEventListener("click",function(e){
+    var b = e.target.closest("[data-cat]"); if(!b) return;
+    state.q=""; document.getElementById("heroQ").value="";
+    setKind(g.getAttribute("data-kind"), b.getAttribute("data-cat"));
+    document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
+  });
+});
+document.querySelectorAll("[data-foot-kind]").forEach(function(a){
+  a.addEventListener("click",function(){ state.q=""; setKind(a.getAttribute("data-foot-kind")); });
+});
+function doSearch(q){
+  state.q = q; state.kind="all"; state.cat="全部";
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.className = "tab" + (t.getAttribute("data-kind")==="all" ? " on-all" : "");
+  });
+  render();
+  document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("heroSearch").addEventListener("submit",function(e){
+  e.preventDefault();
+  doSearch(document.getElementById("heroQ").value);
+});
+document.querySelectorAll(".search-hints [data-q]").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.getElementById("heroQ").value = b.getAttribute("data-q");
+    doSearch(b.getAttribute("data-q"));
+  });
+});
+document.querySelectorAll("[data-search-q]").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.getElementById("heroQ").value = b.getAttribute("data-search-q");
+    doSearch(b.getAttribute("data-search-q"));
+  });
+});
+
+/* 询价篮 */
+var drawer = document.getElementById("drawer"), scrim = document.getElementById("scrim");
+var drawerBody = document.getElementById("drawerBody");
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("on");
+  clearTimeout(t._h); t._h = setTimeout(function(){t.classList.remove("on");},2600);
+}
+function basketList(){ return Object.keys(basket).map(function(k){return basket[k];}); }
+function renderBasket(){
+  var items = basketList();
+  var n = document.getElementById("basketN");
+  n.hidden = !items.length; n.textContent = items.length;
+  document.getElementById("drawerCount").textContent = items.length ? items.length+" 个料号" : "";
+  if(!items.length){
+    drawerBody.innerHTML = '<div class="drawer-empty"><b>询价篮是空的</b>在现货目录点「加入询价」，<br>或把整张 BOM 粘到询价工具里。</div>';
+    return;
+  }
+  drawerBody.innerHTML = items.map(function(it){
+    return '<div class="ditem"><div style="flex:1;min-width:0">'
+      + '<div class="pn">'+esc(it.pn)+'</div>'
+      + '<div class="ds">'+esc(it.brand||"寻源料号")+(it.cat?" · "+esc(it.cat):"")+(it.lead?" · "+esc(it.lead):"")+'</div>'
+      + '<div class="qty"><button type="button" data-dec="'+esc(it.pn)+'" aria-label="减少数量">−</button>'
+      + '<input type="number" min="1" value="'+it.qty+'" data-qty="'+esc(it.pn)+'" aria-label="询价数量">'
+      + '<button type="button" data-inc="'+esc(it.pn)+'" aria-label="增加数量">＋</button>'
+      + '<span style="color:var(--dim);font-size:12.5px;margin-left:4px">pcs</span></div>'
+      + '</div><button type="button" class="rm" data-rm="'+esc(it.pn)+'">移除</button></div>';
+  }).join("");
+}
+function addToBasket(p, qty){
+  if(basket[p.pn]){ basket[p.pn].qty += (qty||1000); }
+  else basket[p.pn] = {pn:p.pn,brand:p.brand,cat:p.cat,lead:p.lead,qty:qty||1000};
+  renderBasket(); render();
+}
+function addCustom(pn, qty){
+  pn = String(pn).trim(); if(!pn) return;
+  if(basket[pn]) basket[pn].qty += (qty||1000);
+  else basket[pn] = {pn:pn,brand:"寻源料号",cat:"",lead:"待寻源报价",qty:qty||1000};
+  renderBasket();
+  toast("已加入询价篮："+pn);
+  openDrawer();
+}
+grid.addEventListener("click",function(e){
+  var b = e.target.closest("[data-add]"); if(!b) return;
+  var p = PRODUCTS.filter(function(x){return x.pn===b.getAttribute("data-add");})[0];
+  if(!p) return;
+  var was = !!basket[p.pn];
+  addToBasket(p, p.kind==="passive"?10000:1000);
+  toast(was ? "数量已追加："+p.pn : "已加入询价篮："+p.pn);
+});
+drawerBody.addEventListener("click",function(e){
+  var rm = e.target.closest("[data-rm]"), inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]");
+  if(rm){ delete basket[rm.getAttribute("data-rm")]; renderBasket(); render(); }
+  if(inc){ var k=inc.getAttribute("data-inc"); basket[k].qty = Math.max(1, Math.round(basket[k].qty*1.5)); renderBasket(); }
+  if(dec){ var k2=dec.getAttribute("data-dec"); basket[k2].qty = Math.max(1, Math.round(basket[k2].qty/1.5)); renderBasket(); }
+});
+drawerBody.addEventListener("change",function(e){
+  var inp = e.target.closest("[data-qty]"); if(!inp) return;
+  var v = parseInt(inp.value,10);
+  basket[inp.getAttribute("data-qty")].qty = (isNaN(v)||v<1)?1:v;
+  renderBasket();
+});
+function openDrawer(){ drawer.classList.add("on"); scrim.classList.add("on"); }
+function closeDrawer(){ drawer.classList.remove("on"); scrim.classList.remove("on"); }
+document.getElementById("openBasket").addEventListener("click",openDrawer);
+document.getElementById("closeDrawer").addEventListener("click",closeDrawer);
+scrim.addEventListener("click",closeDrawer);
+document.querySelectorAll("[data-open-basket]").forEach(function(b){ b.addEventListener("click",openDrawer); });
+document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeDrawer(); });
+
+function inquiryText(){
+  var items = basketList();
+  var name = document.getElementById("fName").value.trim();
+  var company = document.getElementById("fCompany").value.trim();
+  var contact = document.getElementById("fContact").value.trim();
+  var note = document.getElementById("fNote").value.trim();
+  var lines = ["【元狩国际贸易（东莞）· 询价单】"];
+  if(name||company) lines.push("客户："+[company,name].filter(Boolean).join(" / "));
+  if(contact) lines.push("联系方式："+contact);
+  lines.push("—— 询价料号 ——");
+  items.forEach(function(it,i){ lines.push((i+1)+". "+it.pn+"（"+(it.brand||"寻源")+"）× "+it.qty+" pcs"); });
+  if(note) lines.push("备注："+note);
+  lines.push("请回复：单价 / 库存 / 交期 / 批次。谢谢！");
+  return lines.join("\n");
+}
+function validateInquiry(){
+  if(!basketList().length){ toast("询价篮是空的，先加几个料号"); return false; }
+  if(!document.getElementById("fName").value.trim() || !document.getElementById("fContact").value.trim()){
+    toast("请填称呼和联系方式，方便我们回报价"); return false;
+  }
+  return true;
+}
+document.getElementById("inquiryForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!validateInquiry()) return;
+  var text = inquiryText();
+  function done(){ toast("询价单已复制，粘贴到微信或邮件发给我们即可"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){ fallbackCopy(text); done(); });
+  } else { fallbackCopy(text); done(); }
+});
+function fallbackCopy(text){
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(err){}
+  document.body.removeChild(ta);
+}
+document.getElementById("mailBtn").addEventListener("click",function(){
+  if(!validateInquiry()) return;
+  var subject = encodeURIComponent("询价单 - "+(document.getElementById("fCompany").value.trim()||document.getElementById("fName").value.trim()));
+  var body = encodeURIComponent(inquiryText());
+  var a = document.createElement("a");
+  a.href = "mailto:sales@yuanshou.example?subject="+subject+"&body="+body;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+});
+
+/* BOM 工具 */
+function parseBom(text){
+  return text.split(/\n+/).map(function(line){
+    line = line.trim(); if(!line) return null;
+    var parts = line.split(/[\s,;\t]+/).filter(Boolean);
+    var pn = parts[0];
+    var qty = 1000;
+    for(var i=1;i<parts.length;i++){
+      var v = parseInt(parts[i].replace(/[^0-9]/g,""),10);
+      if(!isNaN(v) && v>0){ qty=v; break; }
+    }
+    return {pn:pn, qty:qty};
+  }).filter(Boolean);
+}
+function matchProduct(pn){
+  var up = pn.toUpperCase();
+  var exact = PRODUCTS.filter(function(p){return p.pn.toUpperCase()===up;})[0];
+  if(exact) return exact;
+  return PRODUCTS.filter(function(p){
+    return p.pn.toUpperCase().indexOf(up)===0 || up.indexOf(p.pn.toUpperCase())===0;
+  })[0] || null;
+}
+document.getElementById("bomDemo").addEventListener("click",function(){
+  document.getElementById("bomInput").value =
+    "GRM188R71H104KA93D  10000\nBLM18PG121SN1D  5000\nSLG46826V  3000\nAW37417FDR  5000\nSMBJ5.0A  3000\n07D471K  1000";
+  document.getElementById("bomAnalyze").click();
+});
+document.getElementById("bomAnalyze").addEventListener("click",function(){
+  var rows = parseBom(document.getElementById("bomInput").value);
+  var out = document.getElementById("bomOut");
+  if(!rows.length){
+    out.innerHTML = "<h5>先粘贴几个料号</h5><p>一行一个料号，可带数量，例如：<span class='mono'>GRM188R71H104KA93D 10000</span></p>";
+    return;
+  }
+  var hits = [], miss = [];
+  rows.forEach(function(r){
+    var p = matchProduct(r.pn);
+    if(p) hits.push({row:r, p:p}); else miss.push(r);
+  });
+  var pct = Math.round(hits.length/rows.length*100);
+  var html = '<div class="bom-score">'
+    + '<div><b>'+pct+'%</b><span>目录匹配率</span></div>'
+    + '<div><b>'+hits.length+'/'+rows.length+'</b><span>已匹配料号</span></div>'
+    + '<div><b>'+miss.length+'</b><span>需寻源报价</span></div></div>';
+  hits.forEach(function(h){
+    html += '<div class="bom-hit"><span class="mono">'+esc(h.p.pn)+'</span><span style="color:var(--dim)">× '+h.row.qty+'</span><span class="st ok">'+esc(h.p.lead)+'</span></div>';
+  });
+  miss.forEach(function(r){
+    html += '<div class="bom-hit"><span class="mono">'+esc(r.pn)+'</span><span style="color:var(--dim)">× '+r.qty+'</span><span class="st src">寻源报价</span></div>';
+  });
+  html += '<div class="bom-actions"><button class="btn btn-primary" type="button" id="bomAddAll">全部加入询价篮</button></div>'
+    + '<p style="margin-top:14px;font-size:12.5px;color:var(--dim)">匹配率基于本站目录节选；未匹配料号由寻源团队一并报价。</p>';
+  out.innerHTML = html;
+  document.getElementById("bomAddAll").addEventListener("click",function(){
+    hits.forEach(function(h){ addToBasket(h.p, h.row.qty); });
+    miss.forEach(function(r){
+      if(basket[r.pn]) basket[r.pn].qty += r.qty;
+      else basket[r.pn] = {pn:r.pn,brand:"寻源料号",cat:"",lead:"待寻源报价",qty:r.qty};
+    });
+    renderBasket(); render();
+    toast("整张 BOM 已加入询价篮，共 "+rows.length+" 个料号");
+    openDrawer();
+  });
+});
+
+/* nav */
+var navLinks = document.getElementById("navLinks");
+document.getElementById("burger").addEventListener("click",function(){ navLinks.classList.toggle("open"); });
+navLinks.addEventListener("click",function(e){ if(e.target.tagName==="A") navLinks.classList.remove("open"); });
+render();
+renderBasket();
+</script>
+</body>
+</html>

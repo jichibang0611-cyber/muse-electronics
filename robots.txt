@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jichibang0611-cyber.github.io/yuanshou-components/sitemap.xml
