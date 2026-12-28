@@ -147,10 +147,56 @@ form.inquiry .btn{width:100%;margin-top:14px;text-align:center}
 .empty{color:var(--mut);text-align:center;padding:32px 0}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:#10243a;color:#fff;padding:11px 20px;border-radius:4px;opacity:0;pointer-events:none;transition:.2s;z-index:90;font-size:14px;max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* 克制动效层：白底单色，无渐变光晕 */
+#progress{position:fixed;top:0;left:0;height:2px;background:var(--brand);width:0;z-index:100;transition:width .1s linear}
+.hero{position:relative;overflow:hidden}
+.hero-in{position:relative;z-index:1}
+.hero-accent{width:0;height:3px;background:var(--brand);margin-bottom:18px;animation:grow .9s .15s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes grow{to{width:56px}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero h1{animation:rise .7s .05s cubic-bezier(.22,1,.36,1) both}
+.hero p{animation:rise .7s .18s cubic-bezier(.22,1,.36,1) both}
+.hero .hot{animation:rise .7s .3s cubic-bezier(.22,1,.36,1) both}
+.hero .facts{animation:rise .7s .25s cubic-bezier(.22,1,.36,1) both}
+.circuit{position:absolute;right:-30px;bottom:-10px;width:520px;max-width:60vw;opacity:.16;pointer-events:none}
+.circuit path{fill:none;stroke:var(--brand);stroke-width:1.2;stroke-dasharray:6 5;animation:dash 14s linear infinite}
+.circuit circle{fill:#fff;stroke:var(--brand);stroke-width:1.2}
+.circuit .node{fill:var(--brand);animation:pulse 2.6s ease-in-out infinite}
+@keyframes dash{to{stroke-dashoffset:-220}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+.count{font-variant-numeric:tabular-nums}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.brandcell{position:relative;transition:background .2s,transform .2s}
+.brandcell:hover{transform:translateY(-2px)}
+.brandcell strong{transition:color .2s}
+.brandcell:hover strong{color:var(--brand)}
+.brandcell::after{content:"\2192";position:absolute;right:18px;top:18px;color:var(--brand);opacity:0;transform:translateX(-4px);transition:.2s}
+.brandcell:hover::after{opacity:1;transform:none}
+.line,.col,.step{transition:transform .2s,background .2s}
+.line:hover{transform:translateY(-2px);box-shadow:inset 0 2px 0 var(--brand)}
+.step:hover b{color:var(--brand)}
+.btn,.add,.tab{transition:background .18s,color .18s,transform .18s,border-color .18s}
+.btn:hover,.add:hover{transform:translateY(-1px)}
+.nav-in a{position:relative}
+.nav-in a::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;background:var(--brand);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav-in a:hover::after{transform:scaleX(1)}
+nav{transition:box-shadow .25s}
+nav.scrolled{box-shadow:0 4px 14px rgba(16,36,58,.08)}
+.search{transition:box-shadow .2s}
+.search:focus-within{box-shadow:0 0 0 3px rgba(15,76,129,.14)}
+.catalog tbody tr{transition:background .15s}
+.basket-btn .n{animation:pop .35s cubic-bezier(.22,1,.36,1)}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+details summary{transition:color .18s}
+details summary:hover{color:var(--brand)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 @media(max-width:900px){.hero-in{grid-template-columns:1fr;gap:28px}.lines,.brandgrid,.steps{grid-template-columns:1fr}.line,.step{border-right:0;border-bottom:1px solid var(--line)}.cols{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr}.head{flex-wrap:wrap}.search{order:3;flex-basis:100%;max-width:none}.hero h1{font-size:28px}section{padding:40px 0}}
 </style>
 </head>
 <body>
+<div id="progress"></div>
 <div class="utility"><div class="wrap"><span><b>缪斯电子</b> · 东莞</span><span>被动件 / 主动件 / 3M胶</span><span>工作时间内询价回复</span><span>BOM整单询价</span></div></div>
 <header><div class="head">
 <a class="logo" href="#top"><strong>缪斯电子</strong><span>Muse Electronics</span></a>
@@ -162,8 +208,9 @@ form.inquiry .btn{width:100%;margin-top:14px;text-align:center}
 </div></nav>
 
 <main id="top">
-<div class="hero"><div class="hero-in">
+<div class="hero"><svg class="circuit" viewBox="0 0 520 220" aria-hidden="true"><path d="M0 180 H140 L180 140 H300 L340 100 H520"/><path d="M0 210 H220 L260 170 H420 L460 130 H520"/><path d="M60 220 V160 L110 110 H240"/><circle cx="140" cy="180" r="4"/><circle cx="300" cy="140" r="4"/><circle cx="420" cy="170" r="4"/><circle class="node" cx="340" cy="100" r="4"/><circle class="node" cx="110" cy="110" r="4"/></svg><div class="hero-in">
 <div>
+<div class="hero-accent"></div>
 <h1>电子元器件代理与BOM配单</h1>
 <p>被动件代理<b>村田、松下、尼吉康、PSA信昌、伊顿</b>；主动件代理<b>艾为电子、瑞萨 GreenPAK、君耀</b>及伊顿电路保护；另设<b>3M胶</b>产品线。把料号或整张BOM发过来，我们按品牌、封装与交期逐项核价。</p>
 <div class="hot">热门搜索：
@@ -171,10 +218,10 @@ form.inquiry .btn{width:100%;margin-top:14px;text-align:center}
 </div>
 </div>
 <div class="facts"><h2>业务概览</h2><table>
-<tr><td>代理品牌</td><td>9 个</td></tr>
+<tr><td>代理品牌</td><td><span class="count" data-to="9">9</span> 个</td></tr>
 <tr><td>产品线</td><td>被动件 · 主动件 · 3M胶</td></tr>
-<tr><td>目录代表料号</td><td>48 个</td></tr>
-<tr><td>询价回复</td><td>2 小时（工作时间内）</td></tr>
+<tr><td>目录代表料号</td><td><span class="count" data-to="48">48</span> 个</td></tr>
+<tr><td>询价回复</td><td><span class="count" data-to="2">2</span> 小时（工作时间内）</td></tr>
 <tr><td>所在地</td><td>广东 · 东莞</td></tr>
 </table></div>
 </div></div>
@@ -469,6 +516,34 @@ render();renderBasket();
 if(window.MuseBackend&&MuseBackend.enabled()){
  MuseBackend.loadProducts().then(function(rows){if(rows&&rows.length){PRODUCTS=rows;render()}}).catch(function(){});
 }
+</script>
+
+<script>
+(function(){
+ var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ // 数字计数
+ document.querySelectorAll(".count").forEach(function(el){
+  var to=+el.getAttribute("data-to"); if(reduced){el.textContent=to;return}
+  var t0=null,dur=1100;
+  function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur);k=1-Math.pow(1-k,3);el.textContent=Math.round(to*k);if(k<1)requestAnimationFrame(step)}
+  setTimeout(function(){requestAnimationFrame(step)},350);
+ });
+ // 滚动淡入（错峰）
+ var targets=document.querySelectorAll(".sec-head,.lines,.brandgrid,.tablewrap,.cols,.steps,.apps,.contact-box,details,.bom-actions");
+ if(reduced||!("IntersectionObserver" in window)){targets.forEach(function(e){e.classList.add("in")});}
+ else{
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.12});
+  targets.forEach(function(e,i){e.classList.add("reveal");io.observe(e)});
+  // 品牌格/产品线错峰
+  document.querySelectorAll(".brandcell,.line,.col,.step").forEach(function(e,i){e.style.transitionDelay=((i%3)*70)+"ms"});
+ }
+ // 顶部进度条 + 导航阴影
+ var bar=document.getElementById("progress"),nav=document.querySelector("nav");
+ function onScroll(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;
+  bar.style.width=(max>0?(h.scrollTop/max*100):0)+"%";
+  nav.classList.toggle("scrolled",h.scrollTop>10);}
+ document.addEventListener("scroll",onScroll,{passive:true});onScroll();
+})();
 </script>
 </body>
 </html>
