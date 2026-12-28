@@ -100,6 +100,12 @@ table.catalog{width:100%;border-collapse:collapse;font-size:14px;min-width:860px
 .add{background:var(--card);border:1px solid var(--brand);color:var(--brand);border-radius:4px;padding:6px 14px;font-weight:600;white-space:nowrap}
 .add:hover{background:var(--brand);color:#fff}
 .note{color:var(--mut);font-size:13px;margin-top:12px}
+.pager{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:16px}
+.pager button{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:7px 13px;min-width:38px;transition:background .18s,color .18s,border-color .18s}
+.pager button:hover:not(:disabled){border-color:var(--brand)}
+.pager button.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.pager button:disabled{opacity:.35;cursor:default}
+.pager .pinfo{color:var(--mut);font-size:13.5px;margin:0 6px}
 .cols{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--line);background:var(--card)}
 .col{padding:22px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .col h3{font-size:16px;margin-bottom:6px}
@@ -261,6 +267,7 @@ details summary:hover{color:var(--brand)}
 </div>
 <div class="resultline" id="resultLine"></div>
 <div class="tablewrap"><table class="catalog"><thead><tr><th>料号</th><th>品牌</th><th>类别</th><th>规格</th><th>参考价</th><th>状态</th><th></th></tr></thead><tbody id="grid"></tbody></table></div>
+<div class="pager" id="pager" aria-label="目录分页"></div>
 <p class="note">参考价为示例口径，不构成报价承诺；标“询价”的料号按规格、封装与用量核价。需要规格书、样品或替代料评估，在询价备注里写明。</p>
 </div></section>
 
@@ -415,7 +422,8 @@ var BRANDS=[
  ["Renesas 瑞萨 GreenPAK","可配置混合信号IC","GreenPAK"],
  ["3M 胶","VHB · 双面胶 · 导热 · EMI屏蔽 · 模切","3M"]
 ];
-var state={kind:"all",cat:"",q:""};
+var state={kind:"all",cat:"",q:"",page:1};
+var PAGE_SIZE=12;
 var basket={};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function stockLabel(p){if(p.stock==="in")return'<span class="stock-in">现货</span>';if(p.stock==="low")return'<span class="stock-low">库存偏低</span>';return'<span class="stock-out">待确认</span>'}
@@ -430,16 +438,26 @@ function renderCats(){var sel=document.getElementById("catSelect");var cats=[];
  sel.innerHTML='<option value="">全部类别</option>'+cats.map(function(c){return'<option'+(c===state.cat?" selected":"")+'>'+esc(c)+'</option>'}).join("");
  if(cats.indexOf(state.cat)<0)state.cat="";}
 function render(){renderCats();var rows=filtered();
- document.getElementById("resultLine").textContent="共 "+rows.length+" 个料号"+(state.q?" · 关键词："+state.q:"");
- document.getElementById("grid").innerHTML=rows.length?rows.map(function(p){
+ var pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));
+ if(state.page>pages)state.page=pages; if(state.page<1)state.page=1;
+ var start=(state.page-1)*PAGE_SIZE; var pageRows=rows.slice(start,start+PAGE_SIZE);
+ document.getElementById("resultLine").textContent="共 "+rows.length+" 个料号"+(state.q?" · 关键词："+state.q:"")+(rows.length?" · 第 "+state.page+" / "+pages+" 页":"");
+ document.getElementById("grid").innerHTML=pageRows.length?pageRows.map(function(p){
   return"<tr><td><div class='pn mono'>"+esc(p.pn)+"</div><div class='desc'>"+esc(p.desc)+"</div></td><td>"+esc(p.brand)+"</td><td>"+esc(p.cat)+"</td><td>"+(p.specs||[]).map(function(s){return"<span class='spec'>"+esc(s)+"</span>"}).join("")+"</td><td class='price'>"+esc(p.price)+"</td><td>"+stockLabel(p)+"<div class='lead'>"+esc(p.lead||"")+"</div></td><td><button class='add' type='button' data-add='"+esc(p.pn)+"'>加入询价</button></td></tr>";
  }).join(""):"<tr><td colspan='7' class='empty'>目录里没有匹配料号。可以把料号粘贴到BOM询价框，我们按代理范围核价。</td></tr>";
  document.querySelectorAll("[data-add]").forEach(function(b){b.onclick=function(){addToBasket(b.getAttribute("data-add"))}});
+ var pager=document.getElementById("pager");
+ if(pages<=1){pager.innerHTML="";return}
+ var html="<button type='button' data-page='prev'"+(state.page<=1?" disabled":"")+">上一页</button>";
+ for(var i=1;i<=pages;i++)html+="<button type='button' data-page='"+i+"' class='"+(i===state.page?"on":"")+"'>"+i+"</button>";
+ html+="<span class='pinfo'>第 "+state.page+" / "+pages+" 页</span><button type='button' data-page='next'"+(state.page>=pages?" disabled":"")+">下一页</button>";
+ pager.innerHTML=html;
+ pager.querySelectorAll("[data-page]").forEach(function(b){b.onclick=function(){var v=b.getAttribute("data-page");state.page=v==="prev"?state.page-1:v==="next"?state.page+1:parseInt(v,10);render();document.getElementById("catalog").scrollIntoView({behavior:"smooth"})}});
 }
-function setKind(k){state.kind=k;state.cat="";
+function setKind(k){state.kind=k;state.cat="";state.page=1;
  document.querySelectorAll("#kindTabs .tab").forEach(function(t){t.classList.toggle("on",t.getAttribute("data-kind")===k)});
  render();}
-function doSearch(q){state.q=q;state.kind="all";state.cat="";
+function doSearch(q){state.q=q;state.kind="all";state.cat="";state.page=1;
  document.querySelectorAll("#kindTabs .tab").forEach(function(t){t.classList.toggle("on",t.getAttribute("data-kind")==="all")});
  render();document.getElementById("catalog").scrollIntoView({behavior:"smooth"});}
 function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},2600)}
@@ -506,7 +524,7 @@ document.getElementById("heroSearch").addEventListener("submit",function(e){e.pr
 document.querySelectorAll(".hot button").forEach(function(b){b.onclick=function(){document.getElementById("heroQ").value=b.getAttribute("data-q");doSearch(b.getAttribute("data-q"))}});
 document.querySelectorAll("#kindTabs .tab").forEach(function(t){t.onclick=function(){setKind(t.getAttribute("data-kind"))}});
 document.querySelectorAll("[data-kind].btn").forEach(function(b){b.onclick=function(){setKind(b.getAttribute("data-kind"));document.getElementById("catalog").scrollIntoView({behavior:"smooth"})}});
-document.getElementById("catSelect").onchange=function(){state.cat=this.value;render()};
+document.getElementById("catSelect").onchange=function(){state.cat=this.value;state.page=1;render()};
 document.getElementById("brandGrid").innerHTML=BRANDS.map(function(b){return"<button class='brandcell' type='button' data-brand='"+esc(b[2])+"'><strong>"+esc(b[0])+"</strong><span>"+esc(b[1])+"</span></button>"}).join("");
 document.querySelectorAll("[data-brand]").forEach(function(b){b.onclick=function(){doSearch(b.getAttribute("data-brand"))}});
 document.getElementById("openBasket").onclick=openDrawer;
