@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<!-- version 20261228c ink-green -->
 <title>缪斯电子 Muse Electronics｜村田 · 松下 · 尼吉康 · 伊顿 · PSA信昌 · 君耀 · 艾为电子 · 瑞萨 GreenPAK · 3M 胶代理</title>
 <meta name="description" content="缪斯电子（Muse Electronics），东莞电子元器件代理与工程支持。被动件：村田、松下、尼吉康、PSA信昌、伊顿；主动件：艾为电子、瑞萨GreenPAK、君耀、伊顿电路保护；3M胶：VHB、双面胶、导热、EMI屏蔽、绝缘、结构胶与模切。支持料号查询、BOM整单询价、选型替代。">
 <meta name="keywords" content="缪斯电子,东莞电子元器件代理,村田代理,松下代理,尼吉康,伊顿,PSA信昌,君耀,艾为电子,瑞萨,GreenPAK,MLCC,3M胶,VHB,BOM询价">
@@ -344,8 +346,8 @@ details summary:hover{color:var(--brand)}
 </aside>
 <div class="toast" id="toast"></div>
 
-<script src="config.js"></script>
-<script src="backend.js"></script>
+<script src="config.js?v=20261228c"></script>
+<script src="backend.js?v=20261228c"></script>
 <script>
 var PRODUCTS = [
   /* 被动件：村田 / 松下 / 尼吉康 / PSA信昌 / 伊顿 */
@@ -514,7 +516,7 @@ document.getElementById("scrim").onclick=closeDrawer;
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDrawer()});
 render();renderBasket();
 if(window.MuseBackend&&MuseBackend.enabled()){
- MuseBackend.loadProducts().then(function(rows){if(rows&&rows.length){PRODUCTS=rows;render()}}).catch(function(){});
+ MuseBackend.loadProducts().then(function(rows){if(rows&&rows.length){var byPn={};PRODUCTS.forEach(function(x){byPn[x.pn]=x});rows.forEach(function(r){byPn[r.pn]=Object.assign({},byPn[r.pn]||{},r)});PRODUCTS=Object.keys(byPn).map(function(k){return byPn[k]});render()}}).catch(function(){});
 }
 </script>
 
