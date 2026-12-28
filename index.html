@@ -263,6 +263,7 @@ details summary:hover{color:var(--brand)}
 <button class="tab" type="button" data-kind="passive">被动件</button>
 <button class="tab" type="button" data-kind="active">主动件</button>
 <button class="tab" type="button" data-kind="adhesive">3M胶</button>
+<select id="brandSelect" aria-label="品牌筛选"><option value="">全部品牌</option></select>
 <select id="catSelect" aria-label="类别筛选"><option value="">全部类别</option></select>
 </div>
 <div class="resultline" id="resultLine"></div>
@@ -422,7 +423,7 @@ var BRANDS=[
  ["Renesas 瑞萨 GreenPAK","可配置混合信号IC","GreenPAK"],
  ["3M 胶","VHB · 双面胶 · 导热 · EMI屏蔽 · 模切","3M"]
 ];
-var state={kind:"all",cat:"",q:"",page:1};
+var state={kind:"all",cat:"",brand:"",q:"",page:1};
 var PAGE_SIZE=12;
 var basket={};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -430,6 +431,7 @@ function stockLabel(p){if(p.stock==="in")return'<span class="stock-in">现货</s
 function filtered(){var q=state.q.trim().toLowerCase();return PRODUCTS.filter(function(p){
  if(state.kind!=="all"&&p.kind!==state.kind)return false;
  if(state.cat&&p.cat!==state.cat)return false;
+ if(state.brand&&p.brand.indexOf(state.brand)<0)return false;
  if(!q)return true;
  return (p.pn+" "+p.brand+" "+p.cat+" "+p.desc+" "+(p.specs||[]).join(" ")).toLowerCase().indexOf(q)>=0;
 })}
@@ -437,11 +439,13 @@ function renderCats(){var sel=document.getElementById("catSelect");var cats=[];
  PRODUCTS.forEach(function(p){if((state.kind==="all"||p.kind===state.kind)&&cats.indexOf(p.cat)<0)cats.push(p.cat)});
  sel.innerHTML='<option value="">全部类别</option>'+cats.map(function(c){return'<option'+(c===state.cat?" selected":"")+'>'+esc(c)+'</option>'}).join("");
  if(cats.indexOf(state.cat)<0)state.cat="";}
-function render(){renderCats();var rows=filtered();
+function renderBrands(){var sel=document.getElementById("brandSelect");if(!sel)return;
+ sel.innerHTML='<option value="">全部品牌</option>'+BRANDS.map(function(b){return'<option value="'+esc(b[2])+'"'+(b[2]===state.brand?" selected":"")+'>'+esc(b[0])+'</option>'}).join("");}
+function render(){renderCats();renderBrands();var rows=filtered();
  var pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));
  if(state.page>pages)state.page=pages; if(state.page<1)state.page=1;
  var start=(state.page-1)*PAGE_SIZE; var pageRows=rows.slice(start,start+PAGE_SIZE);
- document.getElementById("resultLine").textContent="共 "+rows.length+" 个料号"+(state.q?" · 关键词："+state.q:"")+(rows.length?" · 第 "+state.page+" / "+pages+" 页":"");
+ document.getElementById("resultLine").textContent="共 "+rows.length+" 个料号"+(state.brand?" · 品牌："+state.brand:"")+(state.q?" · 关键词："+state.q:"")+(rows.length?" · 第 "+state.page+" / "+pages+" 页":"");
  document.getElementById("grid").innerHTML=pageRows.length?pageRows.map(function(p){
   return"<tr><td><div class='pn mono'>"+esc(p.pn)+"</div><div class='desc'>"+esc(p.desc)+"</div></td><td>"+esc(p.brand)+"</td><td>"+esc(p.cat)+"</td><td>"+(p.specs||[]).map(function(s){return"<span class='spec'>"+esc(s)+"</span>"}).join("")+"</td><td class='price'>"+esc(p.price)+"</td><td>"+stockLabel(p)+"<div class='lead'>"+esc(p.lead||"")+"</div></td><td><button class='add' type='button' data-add='"+esc(p.pn)+"'>加入询价</button></td></tr>";
  }).join(""):"<tr><td colspan='7' class='empty'>目录里没有匹配料号。可以把料号粘贴到BOM询价框，我们按代理范围核价。</td></tr>";
@@ -454,10 +458,10 @@ function render(){renderCats();var rows=filtered();
  pager.innerHTML=html;
  pager.querySelectorAll("[data-page]").forEach(function(b){b.onclick=function(){var v=b.getAttribute("data-page");state.page=v==="prev"?state.page-1:v==="next"?state.page+1:parseInt(v,10);render();document.getElementById("catalog").scrollIntoView({behavior:"smooth"})}});
 }
-function setKind(k){state.kind=k;state.cat="";state.page=1;
+function setKind(k){state.kind=k;state.cat="";state.page=1;if(k==="all"){state.brand="";state.q="";var hq=document.getElementById("heroQ");if(hq)hq.value=""}
  document.querySelectorAll("#kindTabs .tab").forEach(function(t){t.classList.toggle("on",t.getAttribute("data-kind")===k)});
  render();}
-function doSearch(q){state.q=q;state.kind="all";state.cat="";state.page=1;
+function doSearch(q){state.q=q;state.brand="";state.kind="all";state.cat="";state.page=1;
  document.querySelectorAll("#kindTabs .tab").forEach(function(t){t.classList.toggle("on",t.getAttribute("data-kind")==="all")});
  render();document.getElementById("catalog").scrollIntoView({behavior:"smooth"});}
 function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},2600)}
@@ -525,8 +529,9 @@ document.querySelectorAll(".hot button").forEach(function(b){b.onclick=function(
 document.querySelectorAll("#kindTabs .tab").forEach(function(t){t.onclick=function(){setKind(t.getAttribute("data-kind"))}});
 document.querySelectorAll("[data-kind].btn").forEach(function(b){b.onclick=function(){setKind(b.getAttribute("data-kind"));document.getElementById("catalog").scrollIntoView({behavior:"smooth"})}});
 document.getElementById("catSelect").onchange=function(){state.cat=this.value;state.page=1;render()};
+document.getElementById("brandSelect").onchange=function(){state.brand=this.value;state.q="";state.page=1;render()};
 document.getElementById("brandGrid").innerHTML=BRANDS.map(function(b){return"<button class='brandcell' type='button' data-brand='"+esc(b[2])+"'><strong>"+esc(b[0])+"</strong><span>"+esc(b[1])+"</span></button>"}).join("");
-document.querySelectorAll("[data-brand]").forEach(function(b){b.onclick=function(){doSearch(b.getAttribute("data-brand"))}});
+document.querySelectorAll("[data-brand]").forEach(function(b){b.onclick=function(){state.brand=b.getAttribute("data-brand");state.q="";state.kind="all";state.cat="";state.page=1;document.querySelectorAll("#kindTabs .tab").forEach(function(t){t.classList.toggle("on",t.getAttribute("data-kind")==="all")});render();document.getElementById("catalog").scrollIntoView({behavior:"smooth"})}});
 document.getElementById("openBasket").onclick=openDrawer;
 document.getElementById("contactBasket").onclick=openDrawer;
 document.getElementById("closeDrawer").onclick=closeDrawer;
